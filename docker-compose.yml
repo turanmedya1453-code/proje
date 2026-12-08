@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: turan-medya-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: turan_medya
+      POSTGRES_USER: turan_app
+      POSTGRES_PASSWORD: change_me_strong_db_password
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./prisma/postgresql/migrations/0001_init/migration.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U turan_app -d turan_medya"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

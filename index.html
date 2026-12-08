@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TURAN MEDYA — Mustaqil Xalqaro Jurnalistika va Geosiyosiy Tahlil</title>
+  <link rel="icon" href="public/brand/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg-page: #F6F4EE;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #FAF8F4;
+      --text-primary: #0B1E33;
+      --text-secondary: #334155;
+      --text-muted: #64748B;
+      --border-subtle: #DDD6C7;
+      --gold: #C5A15B;
+      --gold-dark: #A48240;
+      --navy: #0B1E33;
+      --teal: #0D8A9E;
+    }
+    html.dark {
+      color-scheme: dark;
+      --bg-page: #0A121D;
+      --bg-surface: #111E30;
+      --bg-elevated: #17273D;
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-subtle: #23364F;
+      --gold: #D2AD64;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+
+    .utility-bar {
+      background: #091524;
+      color: #F1F5F9;
+      border-bottom: 1px solid rgba(197, 161, 91, 0.3);
+      font-size: 12px;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .utility-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+    .utility-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .gold-sq { width: 8px; height: 8px; background: var(--gold); flex-shrink: 0; }
+    .eyebrow-top {
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #D8BA7D;
+      font-weight: 600;
+    }
+    .tagline-top { color: #CBD5E1; }
+    .utility-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lang-group {
+      display: inline-flex;
+      border: 1px solid #23364F;
+      background: #111E30;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #CBD5E1;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      letter-spacing: 0.6px;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: #0B1E33;
+    }
+
+    .masthead {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .masthead-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+    }
+    .masthead-logo { justify-self: center; }
+    .controls-group {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 768px) {
+      .masthead-inner {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .controls-group { justify-self: center; justify-content: center; }
+    }
+    .logo-img { height: 52px; width: auto; display: block; }
+    html.dark .logo-light-mode { display: none; }
+    html:not(.dark) .logo-dark-mode { display: none; }
+    .theme-group {
+      display: inline-flex;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      padding: 2px;
+    }
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .theme-btn.active-light {
+      background: #0B1E33;
+      color: #F1F5F9;
+    }
+    .theme-btn.active-dark {
+      background: var(--gold);
+      color: #0B1E33;
+    }
+    .search-box {
+      display: flex;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+    }
+    .search-box input {
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      padding: 7px 10px;
+      font-size: 12px;
+      width: 190px;
+      outline: none;
+    }
+    .search-box button {
+      border: none;
+      background: var(--gold);
+      color: #0B1E33;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 0 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .main-nav {
+      background: var(--navy);
+      border-top: 1px solid rgba(197, 161, 91, 0.3);
+    }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+    .nav-btn {
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: rgba(241, 245, 249, 0.92);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 13px;
+      white-space: nowrap;
+      transition: background-color 0.15s;
+    }
+    .nav-btn:hover { background: #14304E; color: #FFFFFF; }
+    .nav-btn.active {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-bottom-color: var(--gold);
+      font-weight: 600;
+    }
+
+    .ticker-bar {
+      background: #091524;
+      color: #F1F5F9;
+      border-top: 1px solid #23364F;
+      font-size: 12px;
+    }
+    .ticker-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .ticker-badge {
+      background: #E5A93B;
+      color: #0B1E33;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 2px 10px;
+      flex-shrink: 0;
+    }
+    .ticker-text { color: #CBD5E1; }
+
+    main { padding: 32px 0 48px; }
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .badge-gold {
+      background: var(--gold);
+      color: #0B1E33;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+    }
+    .badge-type {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--border-subtle);
+    }
+    .badge-type.news { background: #0B1E33; color: #F1F5F9; border-color: #0B1E33; }
+    html.dark .badge-type.news { background: #1E334D; color: #F1F5F9; border-color: #2E4A6D; }
+    .badge-type.analysis { background: rgba(197, 161, 91, 0.15); color: #A48240; border-color: rgba(197, 161, 91, 0.5); }
+    html.dark .badge-type.analysis { color: #E2BE74; }
+    .badge-type.opinion { background: #C5A15B; color: #0B1E33; border-color: #C5A15B; }
+
+    h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; margin-top: 0; }
+    .hero-card h1 { font-size: clamp(24px, 3vw, 36px); line-height: 1.2; margin-bottom: 12px; }
+    .hero-card p { color: var(--text-secondary); margin: 0 0 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      border: 1px solid var(--gold);
+    }
+    .btn-primary { background: var(--gold); color: #0B1E33; }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--text-primary);
+      padding-bottom: 8px;
+      margin: 28px 0 18px;
+    }
+    html.dark .section-head { border-bottom-color: rgba(210, 173, 100, 0.6); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-cat {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--gold-dark);
+    }
+    html.dark .card-cat { color: #D8BA7D; }
+    .card h3 { font-size: 19px; line-height: 1.3; margin: 6px 0; }
+    .card p { font-size: 13.5px; color: var(--text-secondary); margin: 0; }
+    .card-meta {
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    footer {
+      background: #0B1E33;
+      color: #F1F5F9;
+      border-top: 2px solid var(--gold);
+      margin-top: 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      padding: 40px 0;
+    }
+    .footer-title {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+    .footer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 13px;
+      color: #CBD5E1;
+    }
+    .footer-list li { margin-bottom: 6px; }
+    .footer-notice {
+      font-size: 12px;
+      color: #CBD5E1;
+      border-left: 2px solid var(--gold);
+      padding-left: 12px;
+      line-height: 1.65;
+    }
+    .footer-bottom {
+      background: #070E18;
+      border-top: 1px solid #23364F;
+      padding: 14px 0;
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    /* Opening Logo Intro Splash (2.8s CSS Animation) */
+    @keyframes introLogoIn {
+      0% { opacity: 0; transform: scale(0.9); filter: blur(6px); }
+      100% { opacity: 1; transform: scale(1); filter: blur(0) drop-shadow(0 0 22px rgba(28, 176, 199, 0.28)); }
+    }
+    @keyframes introAura {
+      0% { opacity: 0; transform: scale(0.75); }
+      50% { opacity: 0.9; transform: scale(1.06); }
+      100% { opacity: 0.65; transform: scale(1); }
+    }
+    @keyframes introSheen {
+      0% { transform: translateX(-130%) skewX(-20deg); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateX(230%) skewX(-20deg); opacity: 0; }
+    }
+    @keyframes introLine {
+      0% { opacity: 0; transform: scaleX(0); }
+      100% { opacity: 1; transform: scaleX(1); }
+    }
+    @keyframes introRise {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #07101C;
+      color: #F5F2EA;
+      text-align: center;
+      cursor: pointer;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .intro-overlay.show { display: flex; }
+    .intro-overlay.exit { opacity: 0; transform: scale(1.02); pointer-events: none; }
+    .intro-aura {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      max-width: 90vw;
+      max-height: 90vw;
+      border-radius: 999px;
+      filter: blur(48px);
+      background: radial-gradient(circle, rgba(28,176,199,0.22) 0%, rgba(197,161,91,0.16) 45%, rgba(7,16,28,0) 75%);
+      animation: introAura 1.8s ease-out forwards;
+      pointer-events: none;
+    }
+    .intro-inner { position: relative; z-index: 1; max-width: 560px; }
+    .intro-logo-wrap { position: relative; overflow: hidden; padding: 12px 16px; display: inline-block; }
+    .intro-logo { height: 72px; width: auto; animation: introLogoIn 0.85s cubic-bezier(0.22,1,0.36,1) forwards; }
+    @media (max-width: 640px) { .intro-logo { height: 54px; } }
+    .intro-sheen {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 35%;
+      opacity: 0;
+      background: linear-gradient(105deg, transparent 0%, rgba(229,175,66,0.22) 45%, rgba(255,255,255,0.45) 50%, rgba(28,176,199,0.2) 55%, transparent 100%);
+      animation: introSheen 1.15s cubic-bezier(0.4,0,0.2,1) 0.55s forwards;
+      pointer-events: none;
+    }
+    .intro-line {
+      width: 130px;
+      height: 1.5px;
+      margin: 18px auto;
+      background: linear-gradient(90deg, transparent 0%, #C5A15B 50%, transparent 100%);
+      animation: introLine 0.65s cubic-bezier(0.22,1,0.36,1) 0.75s both;
+    }
+    .intro-quote {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 600;
+      margin: 0;
+      color: #F5F2EA;
+      animation: introRise 0.7s cubic-bezier(0.22,1,0.36,1) 0.9s both;
+    }
+    .intro-author {
+      margin: 12px 0 0;
+      font-size: 12px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: #D2AD64;
+      font-weight: 600;
+      animation: introRise 0.6s cubic-bezier(0.22,1,0.36,1) 1.25s both;
+    }
+  </style>
+</head>
+<body>
+  <div id="intro-overlay" class="intro-overlay" aria-hidden="true">
+    <div class="intro-aura"></div>
+    <div class="intro-inner">
+      <div class="intro-logo-wrap">
+        <img src="public/brand/turan-logo-light.svg" alt="TURAN MEDYA" class="intro-logo" />
+        <div class="intro-sheen"></div>
+      </div>
+      <div class="intro-line"></div>
+      <blockquote class="intro-quote">İman varsa imkân vardır.</blockquote>
+      <p class="intro-author">Fatih Sultan Mehmet</p>
+    </div>
+  </div>
+  <header>
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-left">
+          <span class="gold-sq"></span>
+          <span id="ui-indep" class="eyebrow-top">MUSTAQIL XALQARO MEDIA</span>
+          <span class="tagline-top">|</span>
+          <span id="ui-tagline" class="tagline-top">Mustaqil Xalqaro Jurnalistika, Geosiyosiy Tahlil va Intellektual Platforma</span>
+        </div>
+        <div class="utility-right">
+          <div class="lang-group" role="group" aria-label="Language">
+            <button type="button" class="lang-btn" data-lang="uz">UZ</button>
+            <button type="button" class="lang-btn" data-lang="tr">TR</button>
+            <button type="button" class="lang-btn" data-lang="ru">RU</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="masthead">
+      <div class="container masthead-inner">
+        <div></div>
+        <a href="#" class="masthead-logo" onclick="selectCategory('all'); return false;">
+          <img src="public/brand/turan-logo.svg" alt="TURAN MEDYA" class="logo-img logo-light-mode" />
+          <img src="public/brand/turan-logo-light.svg" alt="TURAN MEDYA" class="logo-img logo-dark-mode" />
+        </a>
+
+        <div class="controls-group">
+          <div class="theme-group" role="group" aria-label="Theme">
+            <button type="button" id="btn-light" class="theme-btn" onclick="setTheme('light')">☀ <span id="ui-light">Yorug‘</span></button>
+            <button type="button" id="btn-dark" class="theme-btn" onclick="setTheme('dark')">☾ <span id="ui-dark">Tungi</span></button>
+          </div>
+          <form class="search-box" onsubmit="event.preventDefault(); renderArticles();">
+            <input id="search-input" type="search" placeholder="Qidirish..." oninput="renderArticles()" />
+            <button type="submit" id="ui-search-btn">Izlash</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <div class="container">
+        <ul id="nav-list" class="nav-list"></ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <div class="badge-row">
+        <span id="ui-featured-badge" class="badge-gold">TURAN MEDYA</span>
+        <span id="ui-hero-type" class="badge-type analysis">TAHLIL</span>
+      </div>
+      <h1 id="ui-hero-title"></h1>
+      <p id="ui-hero-desc"></p>
+      <div class="actions">
+        <a href="http://localhost:3000" id="ui-open-live" class="btn btn-primary"></a>
+      </div>
+    </section>
+
+    <div id="section-publications" style="display: none;">
+      <div class="section-head">
+        <h2 id="ui-section-title">Nashrlar</h2>
+      </div>
+      <section id="articles-grid" class="grid"></section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <img src="public/brand/turan-logo-light.svg" alt="TURAN MEDYA" style="height: 40px; margin-bottom: 12px;" />
+        <p id="ui-footer-desc" style="font-size: 13px; color: #CBD5E1; margin: 0;"></p>
+      </div>
+      <div>
+        <h3 id="ui-footer-cats-title" class="footer-title">Bo‘limlar</h3>
+        <ul id="footer-cats" class="footer-list"></ul>
+      </div>
+      <div>
+        <h3 id="ui-footer-notice-title" class="footer-title">Materiallar turlari ajratilgan</h3>
+        <p id="ui-footer-notice" class="footer-notice"></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span id="ui-copyright"></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var I18N = {
+      uz: {
+        indep: "MUSTAQIL XALQARO MEDIA",
+        tagline: "Mustaqil Xalqaro Jurnalistika, Geosiyosiy Tahlil va Intellektual Platforma",
+        light: "Yorug‘",
+        dark: "Tungi",
+        searchPlaceholder: "Qidirish...",
+        searchBtn: "Izlash",
+        featuredBadge: "TURAN MEDYA",
+        heroTitle: "Mustaqil Xalqaro Media Platformasi",
+        heroDesc: "Nashr etilgan barcha maqolalarni ko‘rish va o‘qish uchun asosiy veb-saytni oching.",
+        sectionTitle: "Materiallar",
+        openLive: "Asosiy veb-saytni ochish",
+        minuteUnit: "daq",
+        footerDesc: "Jahon siyosati, diplomatiya, global bozorlar, texnologiya, kiberxavfsizlik va strategik tarixni yorituvchi mustaqil xalqaro raqamli media tashkiloti.",
+        footerCatsTitle: "Bo‘limlar",
+        footerNoticeTitle: "Materiallar turlari ajratilgan",
+        footerNotice: "Materiallar turlari ajratilgan: Yangilik — tekshirilgan xabar. Tahlil — tahririyat tahlili. Shaxsiy fikr — muallifning qarashi, tasdiqlangan yangilik emas.",
+        copyright: "© 2026 Turan Medya. Barcha huquqlar va ma’lumotlar himoyalangan.",
+        types: { NEWS: "YANGILIK", ANALYSIS: "TAHLIL", OPINION: "SHAXSIY FIKR" },
+        nav: [
+          { slug: "all", label: "Bosh sahifa" },
+          { slug: "dunyo", label: "Dunyo" },
+          { slug: "siyosat", label: "Siyosat" },
+          { slug: "diplomatiya", label: "Diplomatiya" },
+          { slug: "iqtisodiyot", label: "Iqtisodiyot" },
+          { slug: "texnologiya", label: "Texnologiya" },
+          { slug: "kiberxavfsizlik", label: "Kiberxavfsizlik" },
+          { slug: "tahlil", label: "Tahlil" },
+          { slug: "mualliflik", label: "Mualliflik maqolalari" },
+          { slug: "haqimizda", label: "Biz haqimizda" },
+          { slug: "aloqa", label: "Aloqa" }
+        ]
+      },
+      tr: {
+        indep: "BAĞIMSIZ ULUSLARARASI MEDYA",
+        tagline: "Bağımsız Uluslararası Gazetecilik, Jeopolitik Analiz ve Entelektüel Platform",
+        light: "Açık",
+        dark: "Karanlık",
+        searchPlaceholder: "Ara...",
+        searchBtn: "Ara",
+        featuredBadge: "TURAN MEDYA",
+        heroTitle: "Bağımsız Uluslararası Medya Platformu",
+        heroDesc: "Yayımlanan tüm makaleleri görüntülemek ve okumak için ana web sitesini açın.",
+        sectionTitle: "Yayınlar",
+        openLive: "Ana Web Sitesini Aç",
+        minuteUnit: "dk",
+        footerDesc: "Dünya siyaseti, diplomasi, küresel piyasalar, teknoloji, siber güvenlik ve stratejik tarihi ele alan bağımsız uluslararası dijital medya kuruluşu.",
+        footerCatsTitle: "Kategoriler",
+        footerNoticeTitle: "Materyal Türleri Ayrımı",
+        footerNotice: "Materyal türleri ayrılmıştır: Haber — doğrulanmış haberdir. Analiz — editöryal analizdir. Kişisel görüş — yazarın bakış açısıdır, doğrulanmış haber değildir.",
+        copyright: "© 2026 Turan Medya. Tüm hakları ve bilgileri saklıdır.",
+        types: { NEWS: "HABER", ANALYSIS: "ANALİZ", OPINION: "KİŞİSEL GÖRÜŞ" },
+        nav: [
+          { slug: "all", label: "Ana Sayfa" },
+          { slug: "dunyo", label: "Dünya" },
+          { slug: "siyosat", label: "Siyaset" },
+          { slug: "diplomatiya", label: "Diplomasi" },
+          { slug: "iqtisodiyot", label: "Ekonomi" },
+          { slug: "texnologiya", label: "Teknoloji" },
+          { slug: "kiberxavfsizlik", label: "Siber Güvenlik" },
+          { slug: "tahlil", label: "Analiz" },
+          { slug: "mualliflik", label: "Köşe Yazıları" },
+          { slug: "haqimizda", label: "Hakkımızda" },
+          { slug: "aloqa", label: "İletişim" }
+        ]
+      },
+      ru: {
+        indep: "НЕЗАВИСИМОЕ МЕЖДУНАРОДНОЕ МЕДИА",
+        tagline: "Независимая международная журналистика, геополитический анализ и интеллектуальная платформа",
+        light: "Светлая",
+        dark: "Тёмная",
+        searchPlaceholder: "Поиск...",
+        searchBtn: "Найти",
+        featuredBadge: "TURAN MEDYA",
+        heroTitle: "Независимая международная медиаплатформа",
+        heroDesc: "Откройте основной сайт, чтобы просматривать и читать все опубликованные материалы.",
+        sectionTitle: "Публикации",
+        openLive: "Открыть основной сайт",
+        minuteUnit: "мин",
+        footerDesc: "Независимое международное цифровое издание, освещающее мировую политику, дипломатию, рынки, технологии, кибербезопасность и историю.",
+        footerCatsTitle: "Разделы",
+        footerNoticeTitle: "Разграничение типов материалов",
+        footerNotice: "Типы материалов разграничены: Новость — проверенное сообщение. Аналитика — редакционный анализ. Личное мнение — взгляд автора, не подтверждённая новость.",
+        copyright: "© 2026 Turan Medya. Все права и информация защищены.",
+        types: { NEWS: "НОВОСТЬ", ANALYSIS: "АНАЛИТИКА", OPINION: "ЛИЧНОЕ МНЕНИЕ" },
+        nav: [
+          { slug: "all", label: "Главная" },
+          { slug: "dunyo", label: "Мир" },
+          { slug: "siyosat", label: "Политика" },
+          { slug: "diplomatiya", label: "Дипломатия" },
+          { slug: "iqtisodiyot", label: "Экономика" },
+          { slug: "texnologiya", label: "Технологии" },
+          { slug: "kiberxavfsizlik", label: "Кибербезопасность" },
+          { slug: "tahlil", label: "Аналитика" },
+          { slug: "mualliflik", label: "Авторские статьи" },
+          { slug: "haqimizda", label: "О нас" },
+          { slug: "aloqa", label: "Контакты" }
+        ]
+      },
+      en: {
+        indep: "INDEPENDENT INTERNATIONAL MEDIA",
+        tagline: "Independent International Journalism, Geopolitical Analysis & Intellectual Platform",
+        light: "Light",
+        dark: "Dark",
+        searchPlaceholder: "Search...",
+        searchBtn: "Search",
+        featuredBadge: "TURAN MEDYA",
+        heroTitle: "Independent International Media Platform",
+        heroDesc: "Open the main website to read all published articles.",
+        sectionTitle: "Publications",
+        openLive: "Open Main Website",
+        minuteUnit: "min",
+        footerDesc: "An independent international digital media organization covering world politics, diplomacy, global markets, technology, cybersecurity, and history.",
+        footerCatsTitle: "Categories",
+        footerNoticeTitle: "Content Types Separated",
+        footerNotice: "Content types are separated: News — verified reporting. Analysis — editorial analysis. Opinion — the author's perspective, not verified news.",
+        copyright: "© 2026 Turan Medya. All rights and information reserved.",
+        types: { NEWS: "NEWS", ANALYSIS: "ANALYSIS", OPINION: "OPINION" },
+        nav: [
+          { slug: "all", label: "Home" },
+          { slug: "dunyo", label: "World" },
+          { slug: "siyosat", label: "Politics" },
+          { slug: "diplomatiya", label: "Diplomacy" },
+          { slug: "iqtisodiyot", label: "Economy" },
+          { slug: "texnologiya", label: "Technology" },
+          { slug: "kiberxavfsizlik", label: "Cybersecurity" },
+          { slug: "tahlil", label: "Analysis" },
+          { slug: "mualliflik", label: "Opinion Columns" },
+          { slug: "haqimizda", label: "About Us" },
+          { slug: "aloqa", label: "Contact" }
+        ]
+      }
+    };
+
+    var LIVE_ARTICLES = [];
+    var LIVE_BASE_URL = window.location.port === "3000" ? "" : "http://localhost:3000";
+
+    var currentLang = localStorage.getItem("turan_lang") || "uz";
+    if (!I18N[currentLang]) currentLang = "uz";
+    var currentCategory = "all";
+
+    function setTheme(next) {
+      document.documentElement.classList.toggle("dark", next === "dark");
+      localStorage.setItem("turan_theme", next);
+      document.getElementById("btn-light").className = "theme-btn" + (next === "light" ? " active-light" : "");
+      document.getElementById("btn-dark").className = "theme-btn" + (next === "dark" ? " active-dark" : "");
+    }
+
+    function selectCategory(slug) {
+      currentCategory = slug;
+      renderNav();
+      renderArticles();
+    }
+
+    function setLang(next) {
+      if (!I18N[next]) return;
+      currentLang = next;
+      localStorage.setItem("turan_lang", next);
+      document.cookie = "turan_lang=" + next + "; path=/; max-age=31536000; SameSite=Lax";
+      document.documentElement.lang = next;
+      applyTranslations();
+    }
+
+    function renderNav() {
+      var dict = I18N[currentLang];
+      var navList = document.getElementById("nav-list");
+      navList.innerHTML = "";
+      dict.nav.forEach(function (item) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-btn" + (currentCategory === item.slug ? " active" : "");
+        btn.textContent = item.label;
+        btn.onclick = function () { selectCategory(item.slug); };
+        li.appendChild(btn);
+        navList.appendChild(li);
+      });
+
+      var footerCats = document.getElementById("footer-cats");
+      footerCats.innerHTML = "";
+      dict.nav.slice(1, 9).forEach(function (item) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#";
+        a.textContent = item.label;
+        a.onclick = function (e) { e.preventDefault(); selectCategory(item.slug); window.scrollTo({ top: 0, behavior: "smooth" }); };
+        li.appendChild(a);
+        footerCats.appendChild(li);
+      });
+    }
+
+    function renderHeroFromLive() {
+      var dict = I18N[currentLang];
+      var heroTitleEl = document.getElementById("ui-hero-title");
+      var heroDescEl = document.getElementById("ui-hero-desc");
+      var heroTypeEl = document.getElementById("ui-hero-type");
+      var openLiveEl = document.getElementById("ui-open-live");
+
+      if (LIVE_ARTICLES.length > 0) {
+        var topArt = LIVE_ARTICLES.find(function (x) { return x.isFeatured; }) || LIVE_ARTICLES[0];
+        var typeKey = topArt.articleType || "NEWS";
+        heroTypeEl.textContent = (dict.types && dict.types[typeKey]) || typeKey;
+        heroTypeEl.className = "badge-type " + typeKey.toLowerCase();
+        heroTitleEl.textContent = topArt.title || dict.heroTitle;
+        heroDescEl.textContent = topArt.excerpt || dict.heroDesc;
+        openLiveEl.href = LIVE_BASE_URL + "/maqola/" + encodeURIComponent(topArt.slug);
+        openLiveEl.textContent = dict.openLive;
+      } else {
+        heroTypeEl.textContent = dict.types.ANALYSIS;
+        heroTypeEl.className = "badge-type analysis";
+        heroTitleEl.textContent = dict.heroTitle;
+        heroDescEl.textContent = dict.heroDesc;
+        openLiveEl.href = LIVE_BASE_URL || "http://localhost:3000";
+        openLiveEl.textContent = dict.openLive;
+      }
+    }
+
+    function renderArticles() {
+      var dict = I18N[currentLang];
+      var q = (document.getElementById("search-input").value || "").toLowerCase().trim();
+      var grid = document.getElementById("articles-grid");
+      var sectionWrap = document.getElementById("section-publications");
+      grid.innerHTML = "";
+      var filtered = LIVE_ARTICLES.filter(function (a) {
+        var catSlug = a.category && a.category.slug ? a.category.slug : "";
+        var authName = a.author && a.author.name ? a.author.name : "";
+        var matchCat =
+          currentCategory === "all" ||
+          currentCategory === "haqimizda" ||
+          currentCategory === "aloqa" ||
+          catSlug === currentCategory ||
+          (currentCategory === "mualliflik" && (catSlug === "mualliflik-maqolalari" || a.isAuthorColumn || a.articleType === "OPINION"));
+        var matchQ = !q || (a.title || "").toLowerCase().indexOf(q) !== -1 || (a.excerpt || "").toLowerCase().indexOf(q) !== -1 || authName.toLowerCase().indexOf(q) !== -1;
+        return matchCat && matchQ;
+      });
+      if (filtered.length === 0) {
+        if (sectionWrap) sectionWrap.style.display = "none";
+        return;
+      }
+      if (sectionWrap) sectionWrap.style.display = "block";
+      filtered.forEach(function (a) {
+        var catSlug = a.category && a.category.slug ? a.category.slug : "";
+        var catName = a.category && a.category.name ? a.category.name : catSlug;
+        var catObj = dict.nav.find(function (n) { return n.slug === catSlug; });
+        var typeKey = a.articleType || "NEWS";
+        var typeClass = typeKey.toLowerCase();
+
+        var card = document.createElement("article");
+        card.className = "card";
+        card.style.cursor = "pointer";
+        card.onclick = function () {
+          window.location.href = LIVE_BASE_URL + "/maqola/" + encodeURIComponent(a.slug);
+        };
+
+        var topDiv = document.createElement("div");
+        if (a.coverImageUrl) {
+          var img = document.createElement("img");
+          img.src = a.coverImageUrl.indexOf("/") === 0 ? LIVE_BASE_URL + a.coverImageUrl : a.coverImageUrl;
+          img.alt = a.coverImageAlt || a.title || "";
+          img.style.width = "100%";
+          img.style.height = "160px";
+          img.style.objectFit = "cover";
+          img.style.marginBottom = "10px";
+          topDiv.appendChild(img);
+        }
+        var badgeRow = document.createElement("div");
+        badgeRow.className = "badge-row";
+        badgeRow.style.marginBottom = "8px";
+
+        var catSpan = document.createElement("span");
+        catSpan.className = "card-cat";
+        catSpan.textContent = catObj ? catObj.label : catName;
+
+        var typeSpan = document.createElement("span");
+        typeSpan.className = "badge-type " + typeClass;
+        typeSpan.textContent = (dict.types && dict.types[typeKey]) || typeKey;
+
+        badgeRow.appendChild(catSpan);
+        badgeRow.appendChild(typeSpan);
+
+        var h3 = document.createElement("h3");
+        h3.textContent = a.title || "";
+
+        var p = document.createElement("p");
+        p.textContent = a.excerpt || "";
+
+        topDiv.appendChild(badgeRow);
+        topDiv.appendChild(h3);
+        topDiv.appendChild(p);
+
+        var metaDiv = document.createElement("div");
+        metaDiv.className = "card-meta";
+        var authSpan = document.createElement("span");
+        authSpan.textContent = (a.author && a.author.name) || "";
+        var timeSpan = document.createElement("span");
+        timeSpan.textContent = (a.readingTimeMinutes || 1) + " " + dict.minuteUnit;
+
+        metaDiv.appendChild(authSpan);
+        metaDiv.appendChild(timeSpan);
+
+        card.appendChild(topDiv);
+        card.appendChild(metaDiv);
+        grid.appendChild(card);
+      });
+    }
+
+    function applyTranslations() {
+      var dict = I18N[currentLang];
+      document.getElementById("ui-indep").textContent = dict.indep;
+      document.getElementById("ui-tagline").textContent = dict.tagline;
+      document.getElementById("ui-light").textContent = dict.light;
+      document.getElementById("ui-dark").textContent = dict.dark;
+      document.getElementById("search-input").placeholder = dict.searchPlaceholder;
+      document.getElementById("ui-search-btn").textContent = dict.searchBtn;
+      document.getElementById("ui-featured-badge").textContent = dict.featuredBadge;
+      document.getElementById("ui-section-title").textContent = dict.sectionTitle;
+      document.getElementById("ui-footer-desc").textContent = dict.footerDesc;
+      document.getElementById("ui-footer-cats-title").textContent = dict.footerCatsTitle;
+      document.getElementById("ui-footer-notice-title").textContent = dict.footerNoticeTitle;
+      document.getElementById("ui-footer-notice").textContent = dict.footerNotice;
+      document.getElementById("ui-copyright").textContent = dict.copyright;
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === currentLang);
+        btn.onclick = function () { setLang(btn.getAttribute("data-lang")); };
+      });
+      renderHeroFromLive();
+      renderNav();
+      renderArticles();
+    }
+
+    function loadLiveArticles() {
+      fetch((LIVE_BASE_URL || "") + "/api/public/articles?limit=50", { cache: "no-store" })
+        .then(function (res) {
+          if (!res.ok) return null;
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || !Array.isArray(data.items)) return;
+          LIVE_ARTICLES = data.items;
+          renderHeroFromLive();
+          renderArticles();
+        })
+        .catch(function () {});
+    }
+
+    setTheme(localStorage.getItem("turan_theme") === "dark" ? "dark" : "light");
+    applyTranslations();
+    loadLiveArticles();
+    window.addEventListener("focus", loadLiveArticles);
+    setInterval(loadLiveArticles, 5000);
+    try {
+      if ("BroadcastChannel" in window) {
+        var syncBc = new BroadcastChannel("turan_content_sync");
+        syncBc.onmessage = loadLiveArticles;
+      }
+    } catch (e) {}
+
+    (function () {
+      try {
+        var overlay = document.getElementById("intro-overlay");
+        var seen = sessionStorage.getItem("turan_intro_seen") === "1";
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (overlay && !seen && !reduced) {
+          sessionStorage.setItem("turan_intro_seen", "1");
+          overlay.classList.add("show");
+          var closeIntro = function () {
+            overlay.classList.add("exit");
+            setTimeout(function () { overlay.classList.remove("show"); }, 500);
+          };
+          overlay.onclick = closeIntro;
+          setTimeout(closeIntro, 4500);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

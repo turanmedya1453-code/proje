@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#171B22"/>
+  <rect x="48" y="48" width="1104" height="579" stroke="#C5A15B" stroke-width="1.5" stroke-opacity="0.5"/>
+  <path d="M520 180L680 180L600 450L520 180Z" stroke="#C5A15B" stroke-width="2" fill="#101C2C"/>
+  <line x1="600" y1="180" x2="600" y2="450" stroke="#C5A15B" stroke-width="1.5"/>
+  <circle cx="600" cy="300" r="8" fill="#C5A15B"/>
+  <text x="600" y="535" text-anchor="middle" fill="#F5F2EA" font-family="Georgia, serif" font-size="36" letter-spacing="6">MUALLIF QALAMIDAN</text>
+  <text x="600" y="575" text-anchor="middle" fill="#C5A15B" font-family="system-ui, sans-serif" font-size="14" letter-spacing="4">SHAXSIY FIKRLAR VA ORIGINAL TADQIQOTLAR</text>
+</svg>

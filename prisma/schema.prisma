@@ -1,0 +1,424 @@
+// ==============================================================================
+// TURAN MEDYA - Relational Database Schema (Prisma ORM)
+// Local runtime defaults to SQLite (file:./dev.db) for zero-config execution.
+// Production PostgreSQL schema & SQL migrations live in prisma/postgresql/.
+// ==============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Role {
+  id          String           @id @default(cuid())
+  name        String           @unique // SUPER_ADMIN, ADMIN, EDITOR, AUTHOR
+  displayName String
+  description String
+  isSystem    Boolean          @default(true)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  users       User[]
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String           @id @default(cuid())
+  key         String           @unique // e.g., articles.create, articles.publish, settings.manage
+  description String
+  module      String           // articles, media, categories, authors, comments, newsletter, settings, users, audit
+  createdAt   DateTime         @default(now())
+  roles       RolePermission[]
+
+  @@index([module])
+  @@map("permissions")
+}
+
+model RolePermission {
+  id           String     @id @default(cuid())
+  roleId       String
+  permissionId String
+  createdAt    DateTime   @default(now())
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@index([permissionId])
+  @@map("role_permissions")
+}
+
+model User {
+  id                  String               @id @default(cuid())
+  email               String               @unique
+  username            String               @unique
+  fullName            String
+  passwordHash        String
+  roleId              String
+  role                Role                 @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  isActive            Boolean              @default(true)
+  mfaEnabled          Boolean              @default(false)
+  mfaSecretEncrypted  String?
+  mfaRecoveryHashes   String?              // JSON array of Argon2id hashes
+  failedLoginAttempts Int                  @default(0)
+  lockedUntil         DateTime?
+  lastLoginAt         DateTime?
+  lastLoginIp         String?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  deletedAt           DateTime?
+
+  authorProfile       Author?
+  sessions            Session[]
+  articlesCreated     Article[]            @relation("ArticleCreator")
+  revisions           ArticleRevision[]
+  mediaUploaded       Media[]
+  auditLogs           AuditLog[]
+  passwordResetTokens PasswordResetToken[]
+
+  @@index([roleId])
+  @@index([isActive, deletedAt])
+  @@map("users")
+}
+
+model Session {
+  id             String    @id @default(cuid())
+  tokenHash      String    @unique
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  csrfSecret     String
+  mfaVerified    Boolean   @default(false)
+  ipAddress      String?
+  userAgent      String?
+  expiresAt      DateTime
+  lastActivityAt DateTime  @default(now())
+  revokedAt      DateTime?
+  createdAt      DateTime  @default(now())
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, expiresAt])
+  @@map("password_reset_tokens")
+}
+
+model Author {
+  id            String    @id @default(cuid())
+  userId        String?   @unique
+  user          User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name          String
+  slug          String    @unique
+  title         String    // e.g. "Bosh muharrir va geosiyosiy tahlilchi"
+  bio           String
+  avatarUrl     String?
+  email         String?
+  socialLinks   String    @default("{}") // JSON { x, telegram, linkedin, website }
+  isChiefAuthor Boolean   @default(false)
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+
+  articles      Article[]
+
+  @@index([isChiefAuthor, isActive])
+  @@map("authors")
+}
+
+model Category {
+  id          String     @id @default(cuid())
+  name        String
+  slug        String     @unique
+  description String     @default("")
+  imageUrl    String?
+  parentId    String?
+  parent      Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children    Category[] @relation("CategoryHierarchy")
+  sortOrder   Int        @default(0)
+  showInNav   Boolean    @default(true)
+  isActive    Boolean    @default(true)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  deletedAt   DateTime?
+
+  articles    Article[]
+
+  @@index([parentId])
+  @@index([showInNav, sortOrder])
+  @@map("categories")
+}
+
+model Tag {
+  id        String       @id @default(cuid())
+  name      String       @unique
+  slug      String       @unique
+  createdAt DateTime     @default(now())
+  articles  ArticleTag[]
+
+  @@map("tags")
+}
+
+model Article {
+  id                 String                 @id @default(cuid())
+  title              String
+  slug               String                 @unique
+  excerpt            String
+  contentHtml        String
+  contentJson        String?
+  coverImageUrl      String?
+  coverImageAlt      String                 @default("")
+  coverImageCaption  String                 @default("")
+  articleType        String                 @default("NEWS") // NEWS | ANALYSIS | OPINION | SPONSORED
+  status             String                 @default("DRAFT") // DRAFT | PUBLISHED | SCHEDULED | UNPUBLISHED | ARCHIVED
+  isFeatured         Boolean                @default(false)
+  isBreaking         Boolean                @default(false)
+  isEditorsPick      Boolean                @default(false)
+  isAuthorColumn     Boolean                @default(false) // TURAN MEDYA | MUALLIF QALAMIDAN
+  readingTimeMinutes Int                    @default(3)
+  viewCount          Int                    @default(0)
+  seoTitle           String                 @default("")
+  seoDescription     String                 @default("")
+  ogImageUrl         String?
+  canonicalUrl       String?
+  sourcesJson        String                 @default("[]") // JSON array of { label, url }
+  relatedSlugsJson   String                 @default("[]") // JSON array of internal article slugs
+  categoryId         String
+  category           Category               @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  authorId           String
+  author             Author                 @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  createdByUserId    String
+  createdBy          User                   @relation("ArticleCreator", fields: [createdByUserId], references: [id], onDelete: Restrict)
+  publishedAt        DateTime?
+  scheduledFor       DateTime?
+  createdAt          DateTime               @default(now())
+  updatedAt          DateTime               @updatedAt
+  deletedAt          DateTime?
+
+  tags               ArticleTag[]
+  revisions          ArticleRevision[]
+  comments           Comment[]
+  scheduledJobs      ScheduledPublication[]
+
+  @@index([status, deletedAt, publishedAt])
+  @@index([categoryId, status, publishedAt])
+  @@index([authorId, status, publishedAt])
+  @@index([articleType, status, publishedAt])
+  @@index([isFeatured, status])
+  @@index([isBreaking, status])
+  @@index([isEditorsPick, status])
+  @@index([isAuthorColumn, status])
+  @@index([viewCount])
+  @@map("articles")
+}
+
+model ArticleTag {
+  articleId String
+  tagId     String
+  article   Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  tag       Tag      @relation(fields: [tagId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([articleId, tagId])
+  @@index([tagId])
+  @@map("article_tags")
+}
+
+model ArticleRevision {
+  id             String   @id @default(cuid())
+  articleId      String
+  article        Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  revisionNumber Int
+  title          String
+  excerpt        String
+  contentHtml    String
+  changeSummary  String   @default("")
+  editedByUserId String
+  editedBy       User     @relation(fields: [editedByUserId], references: [id], onDelete: Restrict)
+  createdAt      DateTime @default(now())
+
+  @@unique([articleId, revisionNumber])
+  @@index([articleId, createdAt])
+  @@map("article_revisions")
+}
+
+model ScheduledPublication {
+  id         String    @id @default(cuid())
+  articleId  String
+  article    Article   @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  publishAt  DateTime
+  status     String    @default("PENDING") // PENDING | PROCESSING | PUBLISHED | CANCELLED | FAILED
+  attempts   Int       @default(0)
+  lastError  String?
+  executedAt DateTime?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@index([status, publishAt])
+  @@index([articleId])
+  @@map("scheduled_publications")
+}
+
+model Media {
+  id            String    @id @default(cuid())
+  originalName  String
+  storageKey    String    @unique
+  storageDriver String    @default("local") // local | s3
+  publicUrl     String
+  mimeType      String
+  mediaKind     String    // IMAGE | VIDEO
+  sizeBytes     Int
+  width         Int?
+  height        Int?
+  sha256        String
+  folder        String    @default("general")
+  altText       String    @default("")
+  caption       String    @default("")
+  uploadedById  String
+  uploadedBy    User      @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+
+  @@index([sha256])
+  @@index([folder, deletedAt])
+  @@index([mediaKind, deletedAt])
+  @@map("media")
+}
+
+model Comment {
+  id          String    @id @default(cuid())
+  articleId   String
+  article     Article   @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  authorName  String
+  authorEmail String
+  body        String
+  status      String    @default("PENDING") // PENDING | APPROVED | REJECTED | SPAM
+  spamScore   Int       @default(0)
+  ipHash      String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  @@index([articleId, status, deletedAt])
+  @@index([status, createdAt])
+  @@map("comments")
+}
+
+model BlockedCommenter {
+  id          String   @id @default(cuid())
+  emailOrIp   String   @unique
+  reason      String   @default("")
+  blockedById String?
+  createdAt   DateTime @default(now())
+
+  @@map("blocked_commenters")
+}
+
+model NewsletterSubscriber {
+  id               String    @id @default(cuid())
+  email            String    @unique
+  name             String    @default("")
+  status           String    @default("ACTIVE") // ACTIVE | UNSUBSCRIBED
+  unsubscribeToken String    @unique
+  source           String    @default("website")
+  subscribedAt     DateTime  @default(now())
+  unsubscribedAt   DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([status])
+  @@map("newsletter_subscribers")
+}
+
+model NewsletterCampaign {
+  id             String   @id @default(cuid())
+  subject        String
+  bodyHtml       String
+  recipientCount Int      @default(0)
+  deliveryMode   String   @default("LOG_OUTBOX") // SMTP | LOG_OUTBOX
+  sentByUserId   String
+  sentAt         DateTime @default(now())
+
+  @@map("newsletter_campaigns")
+}
+
+model SiteSetting {
+  id                 String   @id @default("default")
+  siteName           String   @default("TURAN MEDYA")
+  siteTagline        String   @default("Mustaqil Xalqaro Jurnalistika, Geosiyosiy Tahlil va Intellektual Platforma")
+  siteDescription    String   @default("Jahon siyosati, diplomatiya, iqtisodiyot, texnologiya, kiberxavfsizlik va mualliflik tahlillarini yorituvchi mustaqil xalqaro raqamli media platformasi.")
+  logoUrl            String   @default("/brand/turan-logo.svg")
+  faviconUrl         String   @default("/brand/favicon.svg")
+  contactEmail       String   @default("tahririyat@turanmedya.uz")
+  contactPhone       String   @default("+998 71 200 45 90")
+  contactAddress     String   @default("Toshkent shahri, Amir Temur shoh ko‘chasi, 108")
+  socialLinksJson    String   @default("{}")
+  breakingTickerJson String   @default("[]")
+  featuredConfigJson String   @default("{}")
+  footerContentJson  String   @default("{}")
+  seoDefaultTitle    String   @default("TURAN MEDYA — Xalqaro Media va Geosiyosiy Tahlil Platformasi")
+  seoDefaultDesc     String   @default("Jahon siyosati, xalqaro munosabatlar, iqtisodiyot, sun’iy intellekt, kiberxavfsizlik va strategik tahlillar.")
+  analyticsId        String   @default("")
+  commentsEnabled    Boolean  @default(true)
+  maintenanceMode    Boolean  @default(false)
+  updatedAt          DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+model AuditLog {
+  id           String   @id @default(cuid())
+  userId       String?
+  user         User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action       String   // e.g., AUTH_LOGIN_SUCCESS, ARTICLE_PUBLISH, SETTINGS_UPDATE
+  resourceType String   // auth, article, media, category, author, comment, newsletter, settings, user
+  resourceId   String?
+  detailsJson  String   @default("{}")
+  ipAddress    String?
+  userAgent    String?
+  createdAt    DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([action, createdAt])
+  @@index([resourceType, createdAt])
+  @@map("audit_logs")
+}
+
+model RateLimitEntry {
+  key         String   @id
+  count       Int      @default(1)
+  windowStart DateTime @default(now())
+  expiresAt   DateTime
+
+  @@index([expiresAt])
+  @@map("rate_limit_entries")
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  ipHash    String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([isRead, createdAt])
+  @@map("contact_messages")
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#171B22"/>
+  <path d="M360 470H840M420 440H780M450 220H750M600 140L780 220H420L600 140Z" stroke="#C5A15B" stroke-width="2"/>
+  <line x1="470" y1="220" x2="470" y2="440" stroke="#F5F2EA" stroke-width="3"/>
+  <line x1="556" y1="220" x2="556" y2="440" stroke="#F5F2EA" stroke-width="3"/>
+  <line x1="644" y1="220" x2="644" y2="440" stroke="#F5F2EA" stroke-width="3"/>
+  <line x1="730" y1="220" x2="730" y2="440" stroke="#F5F2EA" stroke-width="3"/>
+  <text x="64" y="612" fill="#C5A15B" font-family="Georgia, serif" font-size="22" letter-spacing="4">TURAN MEDYA • JAHON SIYOSATI VA INSTITUTLAR</text>
+</svg>

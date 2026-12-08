@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#101C2C"/>
+  <rect x="280" y="120" width="640" height="400" stroke="#C5A15B" stroke-width="2" fill="#171B22"/>
+  <path d="M600 170L680 320L600 470L520 320L600 170Z" stroke="#C5A15B" stroke-width="2"/>
+  <circle cx="600" cy="320" r="65" stroke="#F5F2EA" stroke-width="1.5"/>
+  <text x="64" y="612" fill="#C5A15B" font-family="Georgia, serif" font-size="22" letter-spacing="4">TURAN MEDYA • TARIX VA STRATEGIK TAHLIL</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#171B22"/>
+  <rect x="460" y="190" width="280" height="280" stroke="#C5A15B" stroke-width="2" fill="#101C2C"/>
+  <rect x="520" y="250" width="160" height="160" stroke="#F5F2EA" stroke-width="1.5"/>
+  <circle cx="600" cy="330" r="32" fill="#C5A15B" fill-opacity="0.25" stroke="#C5A15B" stroke-width="2"/>
+  <path d="M400 240H460M400 330H460M400 420H460M740 240H800M740 330H800M740 420H800" stroke="#C5A15B" stroke-width="2"/>
+  <text x="64" y="612" fill="#C5A15B" font-family="Georgia, serif" font-size="22" letter-spacing="4">TURAN MEDYA • TEXNOLOGIYA VA SUN’IY INTELLEKT</text>
+</svg>

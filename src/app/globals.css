@@ -1,0 +1,251 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg-page: #F6F4EE;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #FAF8F4;
+  --text-primary: #0B1E33;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --border-subtle: #DDD6C7;
+  --accent-gold: #C5A15B;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-page: #0A121D;
+  --bg-surface: #111E30;
+  --bg-elevated: #17273D;
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --border-subtle: #23364F;
+  --accent-gold: #D2AD64;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Authoritative newspaper / magazine prose styles */
+.editorial-prose {
+  font-size: 1.08rem;
+  line-height: 1.82;
+  color: var(--text-primary);
+}
+
+.editorial-prose h1,
+.editorial-prose h2,
+.editorial-prose h3,
+.editorial-prose h4 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 2rem;
+  margin-bottom: 0.85rem;
+  color: var(--text-primary);
+}
+
+.editorial-prose h2 {
+  font-size: 1.6rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.35rem;
+}
+
+.editorial-prose h3 {
+  font-size: 1.3rem;
+}
+
+.editorial-prose p {
+  margin-bottom: 1.25rem;
+}
+
+.editorial-prose blockquote {
+  border-left: 3px solid #C5A15B;
+  padding: 0.75rem 1.25rem;
+  margin: 1.75rem 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.18rem;
+  font-style: italic;
+  background-color: rgba(197, 161, 91, 0.08);
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  margin: 1rem 0 1.4rem 1.5rem;
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+}
+
+.editorial-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.editorial-prose a {
+  color: #A48240;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.dark .editorial-prose a {
+  color: #D8BA7D;
+}
+
+.editorial-prose img {
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+  border: 1px solid var(--border-subtle);
+}
+
+.editorial-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+
+.editorial-prose th,
+.editorial-prose td {
+  border: 1px solid var(--border-subtle);
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+}
+
+.editorial-prose th {
+  background-color: rgba(197, 161, 91, 0.12);
+  font-weight: 600;
+}
+
+/* Opening Logo Intro Splash (2.8s CSS Animation) */
+@keyframes turanLogoEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+    filter: blur(6px) drop-shadow(0 0 0 rgba(197, 161, 91, 0));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0) drop-shadow(0 0 24px rgba(28, 176, 199, 0.28));
+  }
+}
+
+@keyframes turanAuraPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  45% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+}
+
+@keyframes turanSheenSweep {
+  0% {
+    transform: translateX(-130%) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(230%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes turanLineExpand {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes turanQuoteRise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.turan-intro-logo {
+  animation: turanLogoEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.turan-intro-aura {
+  animation: turanAuraPulse 1.8s ease-out forwards;
+}
+
+.turan-intro-sheen {
+  animation: turanSheenSweep 1.15s cubic-bezier(0.4, 0, 0.2, 1) 0.55s forwards;
+}
+
+.turan-intro-line {
+  animation: turanLineExpand 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
+}
+
+.turan-intro-quote {
+  animation: turanQuoteRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+}
+
+.turan-intro-author {
+  animation: turanQuoteRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.25s both;
+}
+
+html.turan-intro-pending body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: #07101c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .turan-intro-logo,
+  .turan-intro-aura,
+  .turan-intro-sheen,
+  .turan-intro-line,
+  .turan-intro-quote,
+  .turan-intro-author {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

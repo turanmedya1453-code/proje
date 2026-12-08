@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#101C2C"/>
+  <g opacity="0.16" stroke="#C5A15B" stroke-width="1">
+    <line x1="0" y1="135" x2="1200" y2="135"/><line x1="0" y1="270" x2="1200" y2="270"/>
+    <line x1="0" y1="405" x2="1200" y2="405"/><line x1="0" y1="540" x2="1200" y2="540"/>
+    <line x1="200" y1="0" x2="200" y2="675"/><line x1="400" y1="0" x2="400" y2="675"/>
+    <line x1="600" y1="0" x2="600" y2="675"/><line x1="800" y1="0" x2="800" y2="675"/>
+    <line x1="1000" y1="0" x2="1000" y2="675"/>
+  </g>
+  <circle cx="600" cy="337" r="220" stroke="#C5A15B" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.65"/>
+  <circle cx="600" cy="337" r="140" stroke="#F5F2EA" stroke-width="1" opacity="0.3"/>
+  <path d="M180 410C320 350 470 300 600 325C740 352 890 250 1040 210" stroke="#C5A15B" stroke-width="3"/>
+  <circle cx="330" cy="364" r="7" fill="#C5A15B"/><circle cx="600" cy="325" r="9" fill="#F5F2EA" stroke="#C5A15B" stroke-width="3"/>
+  <circle cx="860" cy="272" r="7" fill="#C5A15B"/>
+  <text x="64" y="612" fill="#C5A15B" font-family="Georgia, serif" font-size="22" letter-spacing="4">TURAN MEDYA • GEOSIYOSAT VA DIPLOMATIYA</text>
+</svg>

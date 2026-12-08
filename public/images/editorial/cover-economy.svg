@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#101C2C"/>
+  <rect x="180" y="420" width="90" height="110" fill="#171B22" stroke="#C5A15B" stroke-width="1.5"/>
+  <rect x="330" y="350" width="90" height="180" fill="#171B22" stroke="#C5A15B" stroke-width="1.5"/>
+  <rect x="480" y="290" width="90" height="240" fill="#171B22" stroke="#C5A15B" stroke-width="1.5"/>
+  <rect x="630" y="230" width="90" height="300" fill="#171B22" stroke="#C5A15B" stroke-width="1.5"/>
+  <rect x="780" y="170" width="90" height="360" fill="#C5A15B" fill-opacity="0.2" stroke="#C5A15B" stroke-width="2"/>
+  <path d="M180 390L375 310L525 250L675 200L825 130L990 155" stroke="#F5F2EA" stroke-width="3"/>
+  <text x="64" y="612" fill="#C5A15B" font-family="Georgia, serif" font-size="22" letter-spacing="4">TURAN MEDYA • IQTISODIYOT VA GLOBAL BOZORLAR</text>
+</svg>

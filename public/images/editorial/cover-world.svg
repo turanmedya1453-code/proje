@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#101C2C"/>
+  <circle cx="600" cy="315" r="190" stroke="#C5A15B" stroke-width="2"/>
+  <ellipse cx="600" cy="315" rx="95" ry="190" stroke="#C5A15B" stroke-width="1.2" opacity="0.6"/>
+  <line x1="410" y1="315" x2="790" y2="315" stroke="#C5A15B" stroke-width="1.2" opacity="0.6"/>
+  <line x1="435" y1="225" x2="765" y2="225" stroke="#9299A3" stroke-width="1"/>
+  <line x1="435" y1="405" x2="765" y2="405" stroke="#9299A3" stroke-width="1"/>
+  <text x="64" y="612" fill="#C5A15B" font-family="Georgia, serif" font-size="22" letter-spacing="4">TURAN MEDYA • JAHON YANGILIKLARI</text>
+</svg>

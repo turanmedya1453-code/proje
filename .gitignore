@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+build/
+dist/
+tsconfig.tsbuildinfo
+
+# Environment & secrets (NEVER commit .env)
+.env
+.env.*
+!.env.example
+
+# Local SQLite database & uploaded media
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-wal
+prisma/*.db-shm
+*.db
+*.sqlite
+*.sqlite3
+storage/
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
