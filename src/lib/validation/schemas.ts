@@ -28,41 +28,48 @@ export const articleTypeEnum = z.enum(["NEWS", "ANALYSIS", "OPINION", "SPONSORED
 export const articleStatusEnum = z.enum(["DRAFT", "PUBLISHED", "SCHEDULED", "UNPUBLISHED", "ARCHIVED"]);
 
 export const articleInputSchema = z.object({
-  title: z.string().trim().min(2, "Sarlavha kamida 2 ta belgidan iborat bo‘lishi kerak").max(240),
-  slug: z.string().trim().max(140).optional().nullable(),
-  excerpt: z.string().trim().max(600).optional().default(""),
-  contentHtml: z.string().min(1, "Maqola matnini kiriting").max(300000),
+  title: z.string().trim().min(2, "Başlık en az 2 karakter olmalıdır").max(400),
+  slug: z.string().trim().max(500).optional().nullable(),
+  excerpt: z.string().trim().max(2000).optional().default(""),
+  contentHtml: z.string().min(1, "Makale metnini girin").max(300000),
   contentJson: z.string().max(400000).optional().nullable(),
-  coverImageUrl: z.string().trim().max(500).optional().nullable(),
-  coverImageAlt: z.string().trim().max(300).optional().default(""),
-  coverImageCaption: z.string().trim().max(400).optional().default(""),
+  coverImageUrl: z.string().trim().max(1000).optional().nullable(),
+  coverImageAlt: z.string().trim().max(400).optional().default(""),
+  coverImageCaption: z.string().trim().max(600).optional().default(""),
   articleType: articleTypeEnum.default("NEWS"),
   status: articleStatusEnum.default("DRAFT"),
   isFeatured: z.boolean().optional().default(false),
   isBreaking: z.boolean().optional().default(false),
   isEditorsPick: z.boolean().optional().default(false),
   isAuthorColumn: z.boolean().optional().default(false),
-  categoryId: z.string().trim().min(1, "Kategoriya tanlang"),
-  authorId: z.string().trim().min(1, "Muallifni tanlang"),
-  tags: z.array(z.string().trim().min(1).max(60)).max(15).optional().default([]),
-  seoTitle: z.string().trim().max(180).optional().default(""),
-  seoDescription: z.string().trim().max(320).optional().default(""),
-  ogImageUrl: z.string().trim().max(500).optional().nullable(),
-  canonicalUrl: z.string().trim().max(500).optional().nullable(),
+  categoryId: z.string().trim().min(1, "Kategori seçin"),
+  authorId: z.string().trim().min(1, "Yazar seçin"),
+  tags: z.array(z.string().trim().min(1).max(100)).max(25).optional().default([]),
+  seoTitle: z.string().trim().max(300).optional().default(""),
+  seoDescription: z.string().trim().max(600).optional().default(""),
+  ogImageUrl: z.string().trim().max(1000).optional().nullable(),
+  canonicalUrl: z.string().trim().max(1000).optional().nullable(),
   sources: z
     .array(
       z.object({
-        label: z.string().trim().max(200),
-        url: z.string().trim().max(500),
+        label: z.string().trim().max(300),
+        url: z.string().trim().max(1000),
       })
     )
     .max(20)
     .optional()
     .default([]),
-  relatedSlugs: z.array(z.string().trim().max(140)).max(10).optional().default([]),
+  relatedSlugs: z.array(z.string().trim().max(300)).max(10).optional().default([]),
   scheduledFor: z.string().datetime().optional().nullable(),
-  changeSummary: z.string().trim().max(240).optional().default(""),
+  changeSummary: z.string().trim().max(300).optional().default(""),
 });
+
+export function formatZodIssue(error: z.ZodError, fallback = "Geçersiz veri"): string {
+  const issue = error.issues[0];
+  if (!issue) return fallback;
+  const field = issue.path.length > 0 ? `${issue.path.join(".")}: ` : "";
+  return `${field}${issue.message}`;
+}
 
 export const categoryInputSchema = z.object({
   name: z.string().trim().min(2).max(100),

@@ -8,7 +8,7 @@ import {
   sanitizePlainText,
   slugify,
 } from "@/lib/security/sanitize";
-import { articleInputSchema } from "@/lib/validation/schemas";
+import { articleInputSchema, formatZodIssue } from "@/lib/validation/schemas";
 import { recordAuditLog } from "@/lib/security/audit";
 import { getClientIp, getUserAgent } from "@/lib/security/rate-limit";
 import { revalidatePublicSite } from "@/lib/revalidate-site";
@@ -81,7 +81,7 @@ export async function PATCH(
   const parsed = articleInputSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.issues[0]?.message || "Maqola ma’lumotlari noto‘g‘ri." },
+      { error: formatZodIssue(parsed.error, "Maqola ma’lumotlari noto‘g‘ri.") },
       { status: 400 }
     );
   }
@@ -99,9 +99,9 @@ export async function PATCH(
     return NextResponse.json({ error: "Rejalashtirilgan sana noto‘g‘ri." }, { status: 400 });
   }
 
-  const cleanTitle = sanitizePlainText(data.title, 240);
+  const cleanTitle = sanitizePlainText(data.title, 400);
   const cleanHtml = sanitizeArticleHtml(data.contentHtml);
-  const plainBody = sanitizePlainText(cleanHtml, 1000);
+  const plainBody = sanitizePlainText(cleanHtml, 2000);
   if (cleanTitle.length < 2) {
     return NextResponse.json({ error: "Sarlavha kamida 2 ta belgidan iborat bo‘lishi kerak." }, { status: 400 });
   }
@@ -121,7 +121,7 @@ export async function PATCH(
   }
 
   const cleanExcerpt =
-    sanitizePlainText(data.excerpt || "", 600) ||
+    sanitizePlainText(data.excerpt || "", 2000) ||
     (plainBody.length > 220 ? `${plainBody.slice(0, 217).trim()}...` : plainBody) ||
     cleanTitle;
 

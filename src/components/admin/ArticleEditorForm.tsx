@@ -172,7 +172,7 @@ export function ArticleEditorForm({
         key,
         JSON.stringify({ title, excerpt, contentHtml, savedAt: new Date().toISOString() })
       );
-      setAutosaveNote(`Avtomatik saqlandi: ${new Date().toLocaleTimeString("uz-UZ")}`);
+      setAutosaveNote(`${t.autosavedAt} ${new Date().toLocaleTimeString()}`);
     }, 3000);
     return () => clearTimeout(timer);
   }, [title, excerpt, contentHtml, articleId]);
@@ -396,7 +396,7 @@ export function ArticleEditorForm({
                 <Send className="w-3.5 h-3.5" />
                 <span>{t.publishNow}</span>
               </button>
-              {status === "PUBLISHED" && (
+              {articleId && status === "PUBLISHED" && (
                 <button
                   type="button"
                   disabled={saving}
@@ -406,14 +406,16 @@ export function ArticleEditorForm({
                   {t.unpublish}
                 </button>
               )}
-              <button
-                type="button"
-                disabled={saving}
-                onClick={() => saveArticle("ARCHIVED")}
-                className="px-3 py-2 text-xs border border-[var(--border-subtle)]"
-              >
-                {t.archive}
-              </button>
+              {articleId && (
+                <button
+                  type="button"
+                  disabled={saving}
+                  onClick={() => saveArticle("ARCHIVED")}
+                  className="px-3 py-2 text-xs border border-[var(--border-subtle)]"
+                >
+                  {t.archive}
+                </button>
+              )}
             </>
           )}
 

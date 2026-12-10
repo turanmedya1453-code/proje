@@ -25,6 +25,7 @@ import {
 } from "../src/lib/adsense";
 import { buildSecurityHeaders } from "../src/lib/security/headers";
 import { normalizeLang } from "../src/lib/i18n";
+import { articleInputSchema, formatZodIssue } from "../src/lib/validation/schemas";
 
 describe("TURAN MEDYA Cybersecurity Unit Suite", () => {
   it("neutralizes XSS, script tags, event handlers, javascript:/data: URLs, and SVG payloads", () => {
@@ -153,5 +154,28 @@ describe("TURAN MEDYA Cybersecurity Unit Suite", () => {
     expect(normalizeLang("uz")).toBe("uz");
     expect(normalizeLang("ru")).toBe("ru");
     expect(normalizeLang("en")).toBe("en");
+  });
+
+  it("allows long slug inputs before server slugification and reports field names on Zod errors", () => {
+    const longSlug = "turk-dunyasi-ankarada-yeni-bir-donemin-kapisini-araliyor-".repeat(4);
+    const ok = articleInputSchema.safeParse({
+      title: "Türk Dünyası Ankara'da Yeni Bir Dönemin Kapısını Aralıyor",
+      slug: longSlug,
+      contentHtml: "<p>Test makale metni.</p>",
+      categoryId: "cat_1",
+      authorId: "auth_1",
+    });
+    expect(ok.success).toBe(true);
+
+    const bad = articleInputSchema.safeParse({
+      title: "A",
+      contentHtml: "<p>Test</p>",
+      categoryId: "cat_1",
+      authorId: "auth_1",
+    });
+    expect(bad.success).toBe(false);
+    if (!bad.success) {
+      expect(formatZodIssue(bad.error)).toContain("title:");
+    }
   });
 });
