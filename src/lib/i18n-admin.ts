@@ -298,6 +298,16 @@ export interface AdminDictionary {
     socialLinksJson: string;
     footerContentJson: string;
     featuredConfigJson: string;
+    adsenseSection: string;
+    adsenseSubtitle: string;
+    adsenseEnabled: string;
+    adsenseAutoAds: string;
+    adsensePublisherId: string;
+    adsensePublisherPlaceholder: string;
+    adsenseHomeSlot: string;
+    adsenseInlineSlot: string;
+    adsenseFooterSlot: string;
+    adsenseAdsTxtPreview: string;
     saveAll: string;
   };
   users: {
@@ -669,6 +679,16 @@ export const ADMIN_DICTIONARIES: Record<Lang, AdminDictionary> = {
       socialLinksJson: "Ijtimoiy tarmoqlar havolalari (JSON)",
       footerContentJson: "Footer tarkibi (JSON)",
       featuredConfigJson: "Bosh sahifa konfiguratsiyasi (JSON)",
+      adsenseSection: "Google AdSense va Monetizatsiya",
+      adsenseSubtitle: "AdSense Publisher ID kiritilganda <head>, /ads.txt va reklama joylari avtomatik faollashadi.",
+      adsenseEnabled: "Google AdSense integratsiyasini yoqish",
+      adsenseAutoAds: "Avtomatik reklamalar (Auto Ads)",
+      adsensePublisherId: "AdSense Publisher ID (masalan: ca-pub-1234567890123456)",
+      adsensePublisherPlaceholder: "ca-pub-XXXXXXXXXXXXXXXX",
+      adsenseHomeSlot: "Bosh sahifa banner Slot ID (ixtiyoriy)",
+      adsenseInlineSlot: "Maqola ichidagi Slot ID (ixtiyoriy)",
+      adsenseFooterSlot: "Maqola ostidagi Slot ID (ixtiyoriy)",
+      adsenseAdsTxtPreview: "/ads.txt natijasi:",
       saveAll: "Barcha sozlamalarni saqlash",
     },
     users: {
@@ -1038,6 +1058,16 @@ export const ADMIN_DICTIONARIES: Record<Lang, AdminDictionary> = {
       socialLinksJson: "Sosyal Medya Bağlantıları (JSON)",
       footerContentJson: "Alt Bilgi İçeriği (JSON)",
       featuredConfigJson: "Ana Sayfa Yapılandırması (JSON)",
+      adsenseSection: "Google AdSense ve Gelir Yönetimi",
+      adsenseSubtitle: "Publisher ID girildiğinde <head> doğrulama kodu, /ads.txt ve reklam alanları otomatik etkinleşir.",
+      adsenseEnabled: "Google AdSense entegrasyonunu etkinleştir",
+      adsenseAutoAds: "Otomatik Reklamlar (Auto Ads)",
+      adsensePublisherId: "AdSense Publisher ID (örn: ca-pub-1234567890123456)",
+      adsensePublisherPlaceholder: "ca-pub-XXXXXXXXXXXXXXXX",
+      adsenseHomeSlot: "Ana Sayfa Banner Slot ID (isteğe bağlı)",
+      adsenseInlineSlot: "Makale İçi Slot ID (isteğe bağlı)",
+      adsenseFooterSlot: "Makale Altı Slot ID (isteğe bağlı)",
+      adsenseAdsTxtPreview: "/ads.txt çıktısı:",
       saveAll: "Tüm Ayarları Kaydet",
     },
     users: {
@@ -1407,6 +1437,16 @@ export const ADMIN_DICTIONARIES: Record<Lang, AdminDictionary> = {
       socialLinksJson: "Ссылки на соцсети (JSON)",
       footerContentJson: "Содержимое подвала (JSON)",
       featuredConfigJson: "Конфигурация главной страницы (JSON)",
+      adsenseSection: "Google AdSense и монетизация",
+      adsenseSubtitle: "После ввода Publisher ID код в <head>, /ads.txt и рекламные блоки включаются автоматически.",
+      adsenseEnabled: "Включить интеграцию Google AdSense",
+      adsenseAutoAds: "Автоматические объявления (Auto Ads)",
+      adsensePublisherId: "AdSense Publisher ID (напр.: ca-pub-1234567890123456)",
+      adsensePublisherPlaceholder: "ca-pub-XXXXXXXXXXXXXXXX",
+      adsenseHomeSlot: "Slot ID баннера на главной (необязательно)",
+      adsenseInlineSlot: "Slot ID внутри статьи (необязательно)",
+      adsenseFooterSlot: "Slot ID внизу статьи (необязательно)",
+      adsenseAdsTxtPreview: "Содержимое /ads.txt:",
       saveAll: "Сохранить все настройки",
     },
     users: {
@@ -1776,6 +1816,16 @@ export const ADMIN_DICTIONARIES: Record<Lang, AdminDictionary> = {
       socialLinksJson: "Social Links (JSON)",
       footerContentJson: "Footer Content (JSON)",
       featuredConfigJson: "Homepage Config (JSON)",
+      adsenseSection: "Google AdSense & Monetization",
+      adsenseSubtitle: "Once Publisher ID is set, <head> verification script, /ads.txt, and ad slots activate automatically.",
+      adsenseEnabled: "Enable Google AdSense integration",
+      adsenseAutoAds: "Auto Ads",
+      adsensePublisherId: "AdSense Publisher ID (e.g. ca-pub-1234567890123456)",
+      adsensePublisherPlaceholder: "ca-pub-XXXXXXXXXXXXXXXX",
+      adsenseHomeSlot: "Homepage Banner Slot ID (optional)",
+      adsenseInlineSlot: "Article Inline Slot ID (optional)",
+      adsenseFooterSlot: "Article Footer Slot ID (optional)",
+      adsenseAdsTxtPreview: "/ads.txt output:",
       saveAll: "Save All Settings",
     },
     users: {

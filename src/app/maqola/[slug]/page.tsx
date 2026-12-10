@@ -14,6 +14,8 @@ import { ArticleTypeBadge } from "@/components/ArticleTypeBadge";
 import { ArticleCard } from "@/components/ArticleCard";
 import { ShareButtons } from "@/components/ShareButtons";
 import { CommentsSection } from "@/components/CommentsSection";
+import { AdSenseSlot } from "@/components/AdSenseSlot";
+import { parseAdSenseFromFeaturedJson } from "@/lib/adsense";
 
 export const dynamic = "force-dynamic";
 
@@ -104,6 +106,7 @@ export default async function ArticleDetailPage({
     .catch(() => undefined);
 
   const settings = await prisma.siteSetting.findUnique({ where: { id: "default" } });
+  const adsense = parseAdSenseFromFeaturedJson(settings?.featuredConfigJson);
   const related = await prisma.article.findMany({
     where: {
       status: "PUBLISHED",
@@ -264,6 +267,13 @@ export default async function ArticleDetailPage({
           dangerouslySetInnerHTML={{ __html: cleanBodyHtml }}
         />
 
+        <AdSenseSlot
+          enabled={adsense.enabled}
+          publisherId={adsense.publisherId}
+          slotId={adsense.articleInlineSlot}
+          format="auto"
+        />
+
         {/* Sources & References */}
         {sources.length > 0 && (
           <section className="mt-10 p-5 bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2.5">
@@ -336,6 +346,13 @@ export default async function ArticleDetailPage({
             ...c,
             createdAt: c.createdAt.toISOString(),
           }))}
+        />
+
+        <AdSenseSlot
+          enabled={adsense.enabled}
+          publisherId={adsense.publisherId}
+          slotId={adsense.articleFooterSlot}
+          format="horizontal"
         />
 
         {/* Related Articles */}

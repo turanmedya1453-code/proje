@@ -16,6 +16,15 @@ import {
   scanBufferForThreats,
   validateOriginalFilename,
 } from "../src/lib/security/upload";
+import {
+  buildAdsTxtContent,
+  mergeAdSenseIntoFeaturedJson,
+  normalizeAdSlotId,
+  normalizePublisherId,
+  parseAdSenseFromFeaturedJson,
+} from "../src/lib/adsense";
+import { buildSecurityHeaders } from "../src/lib/security/headers";
+import { normalizeLang } from "../src/lib/i18n";
 
 describe("TURAN MEDYA Cybersecurity Unit Suite", () => {
   it("neutralizes XSS, script tags, event handlers, javascript:/data: URLs, and SVG payloads", () => {
@@ -104,5 +113,45 @@ describe("TURAN MEDYA Cybersecurity Unit Suite", () => {
 
     const exeBuf = Buffer.from([0x4d, 0x5a, 0x90, 0x00, 0x03, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00]);
     expect(scanBufferForThreats(exeBuf).clean).toBe(false);
+  });
+
+  it("validates AdSense IDs, builds ads.txt, and safely merges featuredConfigJson", () => {
+    expect(normalizePublisherId("pub-1234567890123456")).toBe("ca-pub-1234567890123456");
+    expect(normalizePublisherId("ca-pub-1234567890123456")).toBe("ca-pub-1234567890123456");
+    expect(normalizePublisherId('ca-pub-123" onload="alert(1)')).toBe("");
+    expect(normalizeAdSlotId("9876543210")).toBe("9876543210");
+    expect(normalizeAdSlotId("abc<script>")).toBe("");
+
+    expect(buildAdsTxtContent("ca-pub-1234567890123456")).toBe(
+      "google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n"
+    );
+
+    const merged = mergeAdSenseIntoFeaturedJson('{"heroMode":"editorial"}', {
+      enabled: true,
+      publisherId: "pub-1234567890123456",
+      autoAdsEnabled: true,
+      homeBannerSlot: "1122334455",
+      articleInlineSlot: "bad",
+      articleFooterSlot: "9988776655",
+    });
+    const parsedBack = parseAdSenseFromFeaturedJson(merged);
+    expect(parsedBack.enabled).toBe(true);
+    expect(parsedBack.publisherId).toBe("ca-pub-1234567890123456");
+    expect(parsedBack.homeBannerSlot).toBe("1122334455");
+    expect(parsedBack.articleInlineSlot).toBe("");
+    expect(JSON.parse(merged).heroMode).toBe("editorial");
+  });
+
+  it("allows AdSense origins in CSP while preserving anti-XSS policies and Turkish default locale", () => {
+    const hdrs = buildSecurityHeaders(true);
+    expect(hdrs["Content-Security-Policy"]).toContain("https://pagead2.googlesyndication.com");
+    expect(hdrs["Content-Security-Policy"]).toContain("https://googleads.g.doubleclick.net");
+    expect(hdrs["Content-Security-Policy"]).toContain("object-src 'none'");
+    expect(hdrs["Content-Security-Policy"]).toContain("frame-ancestors 'none'");
+
+    expect(normalizeLang(undefined)).toBe("tr");
+    expect(normalizeLang("uz")).toBe("uz");
+    expect(normalizeLang("ru")).toBe("ru");
+    expect(normalizeLang("en")).toBe("en");
   });
 });

@@ -1,34 +1,36 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { getServerLang } from "@/lib/i18n-server";
+import { getSiteConfiguration } from "@/lib/public-data";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "TURAN MEDYA — Xalqaro Jurnalistika va Geosiyosiy Tahlil Platformasi",
+    default: "TURAN MEDYA — Uluslararası Gazetecilik ve Jeopolitik Analiz Platformu",
     template: "%s | TURAN MEDYA",
   },
   description:
-    "Jahon siyosati, xalqaro munosabatlar, diplomatiya, iqtisodiyot, texnologiya, sun’iy intellekt, kiberxavfsizlik va mualliflik tahlillarini yorituvchi mustaqil xalqaro media platformasi.",
+    "Dünya siyaseti, uluslararası ilişkiler, diplomasi, ekonomi, teknoloji, yapay zeka, siber güvenlik ve özgün analizleri sunan bağımsız uluslararası medya platformu.",
   icons: {
     icon: "/brand/favicon.svg",
   },
   openGraph: {
     type: "website",
-    locale: "uz_UZ",
+    locale: "tr_TR",
     siteName: "TURAN MEDYA",
-    title: "TURAN MEDYA — Xalqaro Jurnalistika va Geosiyosiy Tahlil",
+    title: "TURAN MEDYA — Uluslararası Gazetecilik ve Jeopolitik Analiz",
     description:
-      "Mustaqil xalqaro jurnalistika, geosiyosiy tahlil va muallifning intellektual platformasi.",
+      "Bağımsız uluslararası gazetecilik, jeopolitik analiz ve entelektüel medya platformu.",
   },
   twitter: {
     card: "summary_large_image",
     title: "TURAN MEDYA",
-    description: "Mustaqil xalqaro jurnalistika va geosiyosiy tahlil.",
+    description: "Bağımsız uluslararası gazetecilik ve jeopolitik analiz.",
   },
 };
 
@@ -56,7 +58,21 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const lang = await getServerLang();
+  const [lang, siteConfig] = await Promise.all([
+    getServerLang(),
+    getSiteConfiguration().catch(() => null),
+  ]);
+
+  let isAdminScope = false;
+  try {
+    const headerList = await headers();
+    isAdminScope = headerList.get("x-turan-route-scope") === "admin";
+  } catch {
+    isAdminScope = false;
+  }
+
+  const adsense = siteConfig?.adsense;
+  const shouldLoadAdSense = !isAdminScope && Boolean(adsense?.enabled && adsense.publisherId);
 
   return (
     <html lang={lang} suppressHydrationWarning>
@@ -67,6 +83,16 @@ export default async function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         />
+        {shouldLoadAdSense && adsense && (
+          <>
+            <meta name="google-adsense-account" content={adsense.publisherId} />
+            <script
+              async
+              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsense.publisherId}`}
+              crossOrigin="anonymous"
+            />
+          </>
+        )}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="font-sans antialiased selection:bg-[#C5A15B]/30">

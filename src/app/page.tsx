@@ -10,6 +10,8 @@ import { PublicShell } from "@/components/PublicShell";
 import { ArticleCard, type ArticleCardData } from "@/components/ArticleCard";
 import { ArticleTypeBadge } from "@/components/ArticleTypeBadge";
 import { NewsletterBox } from "@/components/NewsletterBox";
+import { AdSenseSlot } from "@/components/AdSenseSlot";
+import { parseAdSenseFromFeaturedJson } from "@/lib/adsense";
 
 export const dynamic = "force-dynamic";
 
@@ -81,6 +83,7 @@ export default async function HomePage() {
     authorColumns,
     chiefAuthor,
     extraCategorySections,
+    siteSettingRow,
   ] = await Promise.all([
     prisma.article.findMany({
       where: { ...publishedWhere, isFeatured: true },
@@ -176,7 +179,15 @@ export default async function HomePage() {
         },
       },
     }),
+    prisma.siteSetting
+      .findUnique({
+        where: { id: "default" },
+        select: { featuredConfigJson: true },
+      })
+      .catch(() => null),
   ]);
+
+  const adsense = parseAdSenseFromFeaturedJson(siteSettingRow?.featuredConfigJson);
 
   const featured: ArticleCardData | undefined = featuredList[0] ?? latestArticles[0];
   const featuredLoc = featured ? translateArticleFields(featured.slug, featured, lang) : null;
@@ -319,6 +330,14 @@ export default async function HomePage() {
             )}
           </section>
         )}
+
+        <AdSenseSlot
+          enabled={adsense.enabled}
+          publisherId={adsense.publisherId}
+          slotId={adsense.homeBannerSlot}
+          format="horizontal"
+          className="my-2"
+        />
 
         {/* AUTHOR COLUMN BANNER */}
         {authorColumns.length > 0 && (

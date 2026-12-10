@@ -57,9 +57,14 @@ export function middleware(request: NextRequest) {
       }
     }
 
+    const requestHeaders = new Headers(request.headers);
+    requestHeaders.set("x-turan-route-scope", "admin");
+
     const rewriteUrl = request.nextUrl.clone();
     rewriteUrl.pathname = `/admin${subPath}`;
-    const response = NextResponse.rewrite(rewriteUrl);
+    const response = NextResponse.rewrite(rewriteUrl, {
+      request: { headers: requestHeaders },
+    });
     const secHeaders = buildSecurityHeaders(isProd);
     for (const [key, val] of Object.entries(secHeaders)) {
       response.headers.set(key, val);
@@ -69,12 +74,17 @@ export function middleware(request: NextRequest) {
     return response;
   }
 
-  const response = NextResponse.next();
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-turan-route-scope", "public");
+
+  const response = NextResponse.next({
+    request: { headers: requestHeaders },
+  });
   const secHeaders = buildSecurityHeaders(isProd);
   for (const [key, val] of Object.entries(secHeaders)) {
     response.headers.set(key, val);
   }
-  if (!pathname.startsWith("/brand/") && !pathname.startsWith("/api/media/")) {
+  if (!pathname.startsWith("/brand/") && !pathname.startsWith("/api/media/") && pathname !== "/ads.txt") {
     response.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0");
   }
 

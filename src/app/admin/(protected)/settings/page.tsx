@@ -7,6 +7,7 @@ import { adminFetch } from "@/lib/admin-client";
 import { useLanguage } from "@/components/LanguageProvider";
 import { getAdminDict } from "@/lib/i18n-admin";
 import { notifyContentUpdated } from "@/lib/content-sync";
+import { buildAdsTxtContent, type AdSenseConfig } from "@/lib/adsense";
 
 interface SiteSettingsState {
   siteName: string;
@@ -32,6 +33,14 @@ function SettingsContent() {
   const { lang } = useLanguage();
   const t = getAdminDict(lang).settings;
   const [form, setForm] = useState<SiteSettingsState | null>(null);
+  const [adsense, setAdsense] = useState<AdSenseConfig>({
+    enabled: false,
+    publisherId: "",
+    autoAdsEnabled: true,
+    homeBannerSlot: "",
+    articleInlineSlot: "",
+    articleFooterSlot: "",
+  });
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
 
@@ -40,6 +49,7 @@ function SettingsContent() {
       if (res.ok) {
         const d = await res.json();
         setForm(d.settings);
+        if (d.adsense) setAdsense(d.adsense);
       }
     });
   }, []);
@@ -52,7 +62,7 @@ function SettingsContent() {
     setErr("");
     const res = await adminFetch("/api/admin/settings", {
       method: "PATCH",
-      body: JSON.stringify(form),
+      body: JSON.stringify({ ...form, adsense }),
     });
     const d = await res.json();
     if (!res.ok) {
@@ -60,6 +70,7 @@ function SettingsContent() {
       return;
     }
     setForm(d.settings);
+    if (d.adsense) setAdsense(d.adsense);
     notifyContentUpdated();
     setMsg(t.savedMsg);
   };
@@ -147,6 +158,77 @@ function SettingsContent() {
           <textarea rows={5} value={form.footerContentJson} onChange={(e) => setForm({ ...form, footerContentJson: e.target.value })} className={`${inpCls} font-mono`} />
           <h2 className="font-serif text-lg font-bold pt-2">{t.featuredConfigJson}</h2>
           <textarea rows={4} value={form.featuredConfigJson} onChange={(e) => setForm({ ...form, featuredConfigJson: e.target.value })} className={`${inpCls} font-mono`} />
+        </div>
+      </div>
+
+      <div className={`${boxCls} space-y-4`}>
+        <div>
+          <h2 className="font-serif text-lg font-bold">{t.adsenseSection}</h2>
+          <p className="text-xs text-[var(--text-muted)] mt-1">{t.adsenseSubtitle}</p>
+        </div>
+        <div className="flex flex-wrap gap-6 text-xs">
+          <label className="flex items-center gap-2 font-semibold">
+            <input
+              type="checkbox"
+              checked={adsense.enabled}
+              onChange={(e) => setAdsense({ ...adsense, enabled: e.target.checked })}
+            />
+            <span>{t.adsenseEnabled}</span>
+          </label>
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={adsense.autoAdsEnabled}
+              onChange={(e) => setAdsense({ ...adsense, autoAdsEnabled: e.target.checked })}
+            />
+            <span>{t.adsenseAutoAds}</span>
+          </label>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label className="block text-xs font-semibold mb-1">{t.adsensePublisherId}</label>
+            <input
+              type="text"
+              placeholder={t.adsensePublisherPlaceholder}
+              value={adsense.publisherId}
+              onChange={(e) => setAdsense({ ...adsense, publisherId: e.target.value })}
+              className={`${inpCls} font-mono`}
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold mb-1">{t.adsenseHomeSlot}</label>
+            <input
+              type="text"
+              placeholder="1234567890"
+              value={adsense.homeBannerSlot}
+              onChange={(e) => setAdsense({ ...adsense, homeBannerSlot: e.target.value })}
+              className={`${inpCls} font-mono`}
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold mb-1">{t.adsenseInlineSlot}</label>
+            <input
+              type="text"
+              placeholder="1234567890"
+              value={adsense.articleInlineSlot}
+              onChange={(e) => setAdsense({ ...adsense, articleInlineSlot: e.target.value })}
+              className={`${inpCls} font-mono`}
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-semibold mb-1">{t.adsenseFooterSlot}</label>
+            <input
+              type="text"
+              placeholder="1234567890"
+              value={adsense.articleFooterSlot}
+              onChange={(e) => setAdsense({ ...adsense, articleFooterSlot: e.target.value })}
+              className={`${inpCls} font-mono`}
+            />
+          </div>
+        </div>
+        <div className="text-[11px] font-mono bg-[var(--bg-elevated)] border border-[var(--border-subtle)] px-3 py-2 text-[var(--text-secondary)]">
+          <span className="font-sans font-semibold mr-2">{t.adsenseAdsTxtPreview}</span>
+          {buildAdsTxtContent(adsense.publisherId).trim()}
         </div>
       </div>
 

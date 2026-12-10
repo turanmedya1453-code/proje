@@ -11,13 +11,13 @@ interface LanguageContextValue {
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
-  lang: "uz",
+  lang: "tr",
   setLang: () => undefined,
-  t: getDict("uz"),
+  t: getDict("tr"),
 });
 
 export function LanguageProvider({
-  initialLang = "uz",
+  initialLang = "tr",
   children,
 }: {
   initialLang?: Lang;

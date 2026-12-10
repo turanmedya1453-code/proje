@@ -6,6 +6,6 @@ export async function getServerLang(): Promise<Lang> {
     const cookieStore = await cookies();
     return normalizeLang(cookieStore.get("turan_lang")?.value);
   } catch {
-    return "uz";
+    return "tr";
   }
 }

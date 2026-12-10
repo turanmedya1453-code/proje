@@ -13,7 +13,7 @@ export function normalizeLang(value?: string | null): Lang {
   if (value === "tr" || value === "ru" || value === "en" || value === "uz") {
     return value;
   }
-  return "uz";
+  return "tr";
 }
 
 const CATEGORY_TRANSLATIONS: Record<string, Record<Lang, string>> = {

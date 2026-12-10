@@ -123,8 +123,11 @@ export const LEGAL_PAGES: Record<LegalSlug, Record<Lang, LegalPageDict>> = {
           ],
         },
         {
-          heading: "Kuzatuv siyosati",
-          paragraphs: ["Biz uchinchi tomon reklama kuzatuv (tracking) cookielaridan foydalanmaymiz."],
+          heading: "Reklama va uchinchi tomon cookielari (Google AdSense)",
+          paragraphs: [
+            "Saytimizda reklama joylashtirish faollashtirilganda Google kabi uchinchi tomon provayderlar foydalanuvchilarning ushbu saytga yoki boshqa saytlarga avvalgi tashriflari asosida e’lonlar ko‘rsatish uchun cookie fayllaridan foydalanishi mumkin.",
+            "Foydalanuvchilar Google Reklamalar sozlamalari (https://adssettings.google.com) yoki www.aboutads.info sahifasi orqali shaxsiylashtirilgan reklamadan istalgan vaqtda voz kechishlari mumkin.",
+          ],
         },
       ],
     },
@@ -145,8 +148,11 @@ export const LEGAL_PAGES: Record<LegalSlug, Record<Lang, LegalPageDict>> = {
           ],
         },
         {
-          heading: "İzleme Politikası",
-          paragraphs: ["Üçüncü taraf reklam takip (tracking) çerezleri kullanmıyoruz."],
+          heading: "Reklam ve Üçüncü Taraf Çerezleri (Google AdSense)",
+          paragraphs: [
+            "Sitemizde reklam yayını etkinleştirildiğinde, Google dahil üçüncü taraf reklam sağlayıcılar; kullanıcıların bu siteye veya diğer web sitelerine yaptığı önceki ziyaretlere dayalı reklamlar sunmak için çerezler kullanabilir.",
+            "Kullanıcılar, Google Reklam Ayarları (https://adssettings.google.com) veya www.aboutads.info üzerinden kişiselleştirilmiş reklamları diledikleri zaman devre dışı bırakabilirler.",
+          ],
         },
       ],
     },
@@ -167,8 +173,11 @@ export const LEGAL_PAGES: Record<LegalSlug, Record<Lang, LegalPageDict>> = {
           ],
         },
         {
-          heading: "Политика отслеживания",
-          paragraphs: ["Мы не используем сторонние рекламные и отслеживающие (tracking) файлы cookie."],
+          heading: "Рекламные и сторонние файлы cookie (Google AdSense)",
+          paragraphs: [
+            "При включении показа рекламы сторонние поставщики, включая Google, могут использовать файлы cookie для показа объявлений с учётом предыдущих посещений этого или других веб-сайтов.",
+            "Пользователи могут в любой момент отключить персонализированную рекламу в Настройках рекламы Google (https://adssettings.google.com) или на сайте www.aboutads.info.",
+          ],
         },
       ],
     },
@@ -189,8 +198,11 @@ export const LEGAL_PAGES: Record<LegalSlug, Record<Lang, LegalPageDict>> = {
           ],
         },
         {
-          heading: "Tracking Policy",
-          paragraphs: ["We do not use third-party advertising or tracking cookies."],
+          heading: "Advertising and Third-Party Cookies (Google AdSense)",
+          paragraphs: [
+            "When advertising is enabled on this site, third-party vendors, including Google, may use cookies to serve ads based on a user's prior visits to this website or other websites on the Internet.",
+            "Users may opt out of personalized advertising at any time by visiting Google Ads Settings (https://adssettings.google.com) or www.aboutads.info.",
+          ],
         },
       ],
     },
@@ -338,6 +350,7 @@ export const LEGAL_PAGES: Record<LegalSlug, Record<Lang, LegalPageDict>> = {
           items: [
             "Newsletter obunasi va aloqa shakli orqali ixtiyoriy kiritilgan ism va email manzili;",
             "Spam va suiste’molchilikdan himoya qilish maqsadida izoh yuborishda IP manzilning bir tomonlama kriptografik xeshi (ochiq IP saqlanmaydi);",
+            "Reklama xizmatlari (masalan, Google AdSense) yoqilganda reklama sifatini ta’minlash va mos e’lonlarni ko‘rsatish uchun zarur texnik cookie ma’lumotlari;",
             "Tizim xavfsizligi va diagnostika uchun texnik jurnal yozuvlari.",
           ],
         },
@@ -369,6 +382,7 @@ export const LEGAL_PAGES: Record<LegalSlug, Record<Lang, LegalPageDict>> = {
           items: [
             "Bülten aboneliği ve iletişim formu aracılığıyla gönüllü olarak girilen ad ve e-posta adresi;",
             "Spam ve kötüye kullanıma karşı koruma amacıyla yorum gönderiminde IP adresinin tek yönlü kriptografik özeti (açık IP saklanmaz);",
+            "Reklam hizmetleri (örneğin Google AdSense) etkinleştirildiğinde reklam sunumu ve ölçümü için kullanılan teknik çerez verileri;",
             "Sistem güvenliği ve tanılama için teknik denetim kayıtları.",
           ],
         },
@@ -400,6 +414,7 @@ export const LEGAL_PAGES: Record<LegalSlug, Record<Lang, LegalPageDict>> = {
           items: [
             "Имя и email, добровольно указанные в форме подписки или обратной связи;",
             "Односторонний криптографический хэш IP-адреса при отправке комментария для защиты от спама (открытый IP не сохраняется);",
+            "Технические файлы cookie рекламных сервисов (например, Google AdSense) при включённом показе рекламы;",
             "Технические журналы безопасности и диагностики.",
           ],
         },
@@ -431,6 +446,7 @@ export const LEGAL_PAGES: Record<LegalSlug, Record<Lang, LegalPageDict>> = {
           items: [
             "Name and email address voluntarily submitted via newsletter subscription or contact forms;",
             "A one-way cryptographic hash of the IP address when submitting comments for anti-spam protection (raw IPs are not stored);",
+            "Technical cookie data used by advertising partners (such as Google AdSense) when ad serving is enabled;",
             "Technical audit logs for platform security and diagnostics.",
           ],
         },

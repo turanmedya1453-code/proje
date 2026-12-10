@@ -6,6 +6,11 @@ import { siteSettingsSchema } from "@/lib/validation/schemas";
 import { recordAuditLog } from "@/lib/security/audit";
 import { getClientIp, getUserAgent } from "@/lib/security/rate-limit";
 import { revalidatePublicSite } from "@/lib/revalidate-site";
+import {
+  mergeAdSenseIntoFeaturedJson,
+  normalizePublisherId,
+  parseAdSenseFromFeaturedJson,
+} from "@/lib/adsense";
 
 export async function GET(request: NextRequest) {
   const auth = await requireApiAuth(request, PERMISSIONS.SETTINGS_MANAGE);
@@ -14,7 +19,8 @@ export async function GET(request: NextRequest) {
   }
 
   const settings = await prisma.siteSetting.findUnique({ where: { id: "default" } });
-  return NextResponse.json({ settings });
+  const adsense = parseAdSenseFromFeaturedJson(settings?.featuredConfigJson);
+  return NextResponse.json({ settings, adsense });
 }
 
 export async function PATCH(request: NextRequest) {
@@ -40,6 +46,17 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: "JSON maydonlaridan biri noto‘g‘ri formatda." }, { status: 400 });
   }
 
+  if (d.adsense?.publisherId && d.adsense.publisherId.trim() !== "" && !normalizePublisherId(d.adsense.publisherId)) {
+    return NextResponse.json(
+      { error: "AdSense Publisher ID formati noto‘g‘ri (masalan: ca-pub-1234567890123456)." },
+      { status: 400 }
+    );
+  }
+
+  const finalFeaturedConfigJson = d.adsense
+    ? mergeAdSenseIntoFeaturedJson(d.featuredConfigJson, d.adsense)
+    : d.featuredConfigJson;
+
   const updated = await prisma.siteSetting.upsert({
     where: { id: "default" },
     create: {
@@ -54,7 +71,7 @@ export async function PATCH(request: NextRequest) {
       contactAddress: sanitizePlainText(d.contactAddress, 300),
       socialLinksJson: d.socialLinksJson,
       breakingTickerJson: d.breakingTickerJson,
-      featuredConfigJson: d.featuredConfigJson,
+      featuredConfigJson: finalFeaturedConfigJson,
       footerContentJson: d.footerContentJson,
       seoDefaultTitle: sanitizePlainText(d.seoDefaultTitle, 180),
       seoDefaultDesc: sanitizePlainText(d.seoDefaultDesc, 320),
@@ -73,7 +90,7 @@ export async function PATCH(request: NextRequest) {
       contactAddress: sanitizePlainText(d.contactAddress, 300),
       socialLinksJson: d.socialLinksJson,
       breakingTickerJson: d.breakingTickerJson,
-      featuredConfigJson: d.featuredConfigJson,
+      featuredConfigJson: finalFeaturedConfigJson,
       footerContentJson: d.footerContentJson,
       seoDefaultTitle: sanitizePlainText(d.seoDefaultTitle, 180),
       seoDefaultDesc: sanitizePlainText(d.seoDefaultDesc, 320),
@@ -88,12 +105,19 @@ export async function PATCH(request: NextRequest) {
     action: "SETTINGS_UPDATE",
     resourceType: "settings",
     resourceId: "default",
-    details: { maintenanceMode: updated.maintenanceMode, commentsEnabled: updated.commentsEnabled },
+    details: {
+      maintenanceMode: updated.maintenanceMode,
+      commentsEnabled: updated.commentsEnabled,
+      adsenseEnabled: parseAdSenseFromFeaturedJson(updated.featuredConfigJson).enabled,
+    },
     ipAddress: getClientIp(request),
     userAgent: getUserAgent(request),
   });
 
   revalidatePublicSite();
 
-  return NextResponse.json({ settings: updated });
+  return NextResponse.json({
+    settings: updated,
+    adsense: parseAdSenseFromFeaturedJson(updated.featuredConfigJson),
+  });
 }

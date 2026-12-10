@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { processDueScheduledPublications } from "@/lib/scheduler";
+import { parseAdSenseFromFeaturedJson } from "@/lib/adsense";
 
 export async function getSiteConfiguration() {
   await processDueScheduledPublications().catch(() => undefined);
@@ -15,28 +16,31 @@ export async function getSiteConfiguration() {
       .catch(() => []),
   ]);
 
+  const resolvedSettings = settings ?? {
+    id: "default",
+    siteName: "TURAN MEDYA",
+    siteTagline: "Bağımsız Uluslararası Gazetecilik, Jeopolitik Analiz ve Entelektüel Platform",
+    siteDescription: "Uluslararası dijital medya platformu",
+    logoUrl: "/brand/turan-logo.svg",
+    faviconUrl: "/brand/favicon.svg",
+    contactEmail: "tahririyat@turanmedya.uz",
+    contactPhone: "+998 71 200 45 90",
+    contactAddress: "Toshkent shahri, Amir Temur shoh ko‘chasi, 108",
+    socialLinksJson: "{}",
+    breakingTickerJson: "[]",
+    featuredConfigJson: "{}",
+    footerContentJson: "{}",
+    seoDefaultTitle: "TURAN MEDYA",
+    seoDefaultDesc: "Uluslararası medya ve analizler",
+    analyticsId: "",
+    commentsEnabled: true,
+    maintenanceMode: false,
+    updatedAt: new Date(),
+  };
+
   return {
-    settings: settings ?? {
-      id: "default",
-      siteName: "TURAN MEDYA",
-      siteTagline: "Mustaqil Xalqaro Jurnalistika, Geosiyosiy Tahlil va Intellektual Platforma",
-      siteDescription: "Xalqaro raqamli media platformasi",
-      logoUrl: "/brand/turan-logo.svg",
-      faviconUrl: "/brand/favicon.svg",
-      contactEmail: "tahririyat@turanmedya.uz",
-      contactPhone: "+998 71 200 45 90",
-      contactAddress: "Toshkent shahri, Amir Temur shoh ko‘chasi, 108",
-      socialLinksJson: "{}",
-      breakingTickerJson: "[]",
-      featuredConfigJson: "{}",
-      footerContentJson: "{}",
-      seoDefaultTitle: "TURAN MEDYA",
-      seoDefaultDesc: "Xalqaro media va tahlillar",
-      analyticsId: "",
-      commentsEnabled: true,
-      maintenanceMode: false,
-      updatedAt: new Date(),
-    },
+    settings: resolvedSettings,
+    adsense: parseAdSenseFromFeaturedJson(resolvedSettings.featuredConfigJson),
     navCategories,
   };
 }

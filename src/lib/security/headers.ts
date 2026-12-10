@@ -1,5 +1,12 @@
 export function buildSecurityHeaders(isProd: boolean): Record<string, string> {
   const enforceHttps = isProd && process.env.ENFORCE_HTTPS === "true";
+  const adScriptSources =
+    "https://pagead2.googlesyndication.com https://partner.googleadservices.com https://tpc.googlesyndication.com https://adservice.google.com https://www.googletagservices.com https://fundingchoicesmessages.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google";
+  const adFrameSources =
+    "https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://ep2.adtrafficquality.google https://fundingchoicesmessages.google.com";
+  const adConnectSources =
+    "https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://adservice.google.com https://fundingchoicesmessages.google.com https://ep1.adtrafficquality.google https://ep2.adtrafficquality.google";
+
   const csp = [
     "default-src 'self'",
     "base-uri 'self'",
@@ -11,10 +18,10 @@ export function buildSecurityHeaders(isProd: boolean): Record<string, string> {
     "font-src 'self' https://fonts.gstatic.com data:",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     isProd
-      ? "script-src 'self' 'unsafe-inline'"
-      : "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
-    "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com",
-    "connect-src 'self'",
+      ? `script-src 'self' 'unsafe-inline' ${adScriptSources}`
+      : `script-src 'self' 'unsafe-inline' 'unsafe-eval' ${adScriptSources}`,
+    `frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com ${adFrameSources}`,
+    `connect-src 'self' ${adConnectSources}`,
     ...(enforceHttps ? ["upgrade-insecure-requests"] : []),
   ].join("; ");
 

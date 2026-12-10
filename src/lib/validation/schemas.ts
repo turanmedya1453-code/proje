@@ -145,4 +145,14 @@ export const siteSettingsSchema = z.object({
   analyticsId: z.string().trim().max(80),
   commentsEnabled: z.boolean(),
   maintenanceMode: z.boolean(),
+  adsense: z
+    .object({
+      enabled: z.boolean().optional().default(false),
+      publisherId: z.string().trim().max(60).optional().default(""),
+      autoAdsEnabled: z.boolean().optional().default(true),
+      homeBannerSlot: z.string().trim().max(30).optional().default(""),
+      articleInlineSlot: z.string().trim().max(30).optional().default(""),
+      articleFooterSlot: z.string().trim().max(30).optional().default(""),
+    })
+    .optional(),
 });
