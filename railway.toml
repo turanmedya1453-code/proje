@@ -1,0 +1,9 @@
+[build]
+builder = "NIXPACKS"
+buildCommand = "npx prisma generate --schema=prisma/postgresql/schema.prisma && npx next build"
+
+[deploy]
+startCommand = "node scripts/railway-start.mjs"
+healthcheckPath = "/api/public/sync"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"
