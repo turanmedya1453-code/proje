@@ -5,8 +5,17 @@ import { getAdminBasePath } from "@/lib/admin-path";
 export function middleware(request: NextRequest) {
   const isProd = process.env.NODE_ENV === "production";
 
+  const { pathname } = request.nextUrl;
+  const reqHost = (request.headers.get("host") || "").toLowerCase();
+
   // Enforce HTTPS behind reverse proxies when ENFORCE_HTTPS=true
-  if (isProd && process.env.ENFORCE_HTTPS === "true") {
+  // Exempt internal Railway healthcheck probes so /api/public/sync always answers 200 OK
+  if (
+    isProd &&
+    process.env.ENFORCE_HTTPS === "true" &&
+    pathname !== "/api/public/sync" &&
+    reqHost !== "healthcheck.railway.app"
+  ) {
     const proto = request.headers.get("x-forwarded-proto");
     if (proto && proto !== "https") {
       const url = request.nextUrl.clone();
@@ -15,7 +24,6 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  const { pathname } = request.nextUrl;
   const secretBase = getAdminBasePath();
 
   // Hide default /admin paths completely (return 404 to normal users & scanners)
