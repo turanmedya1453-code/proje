@@ -1,5 +1,5 @@
 [build]
-builder = "NIXPACKS"
+builder = "RAILPACK"
 buildCommand = "npx prisma generate --schema=prisma/postgresql/schema.prisma && npx next build"
 
 [deploy]

@@ -1,8 +1,11 @@
 import { execSync, spawn } from "node:child_process";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { PrismaClient } from "@prisma/client";
 import { hash as argon2Hash } from "@node-rs/argon2";
+
+const require = createRequire(import.meta.url);
 
 const PERMISSION_DEFS = [
   { key: "articles.read", description: "Maqolalarni ko‘rish", module: "articles" },
@@ -168,11 +171,10 @@ async function bootstrapDatabase() {
 async function main() {
   await bootstrapDatabase();
   const port = process.env.PORT || "3000";
-  const nextBin = path.resolve(process.cwd(), "node_modules/.bin/next");
+  const nextCli = require.resolve("next/dist/bin/next");
   console.log(`[railway-start] Starting Next.js on 0.0.0.0:${port}...`);
-  const child = spawn(nextBin, ["start", "-H", "0.0.0.0", "-p", port], {
+  const child = spawn(process.execPath, [nextCli, "start", "-H", "0.0.0.0", "-p", port], {
     stdio: "inherit",
-    shell: process.platform === "win32",
   });
   child.on("exit", (code) => process.exit(code ?? 0));
 }

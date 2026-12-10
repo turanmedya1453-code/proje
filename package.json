@@ -2,6 +2,9 @@
   "name": "turan-medya",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "description": "TURAN MEDYA — Independent International Digital Media, Geopolitical Analysis & Authorial Platform",
   "scripts": {
     "dev": "next dev",

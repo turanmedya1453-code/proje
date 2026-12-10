@@ -4,6 +4,8 @@
 
 :root {
   color-scheme: light;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --bg-page: #F6F4EE;
   --bg-surface: #FFFFFF;
   --bg-elevated: #FAF8F4;
