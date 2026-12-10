@@ -5,12 +5,14 @@ export async function getSiteConfiguration() {
   await processDueScheduledPublications().catch(() => undefined);
 
   const [settings, navCategories] = await Promise.all([
-    prisma.siteSetting.findUnique({ where: { id: "default" } }),
-    prisma.category.findMany({
-      where: { deletedAt: null, isActive: true, showInNav: true, parentId: null },
-      orderBy: { sortOrder: "asc" },
-      select: { id: true, name: true, slug: true },
-    }),
+    prisma.siteSetting.findUnique({ where: { id: "default" } }).catch(() => null),
+    prisma.category
+      .findMany({
+        where: { deletedAt: null, isActive: true, showInNav: true, parentId: null },
+        orderBy: { sortOrder: "asc" },
+        select: { id: true, name: true, slug: true },
+      })
+      .catch(() => []),
   ]);
 
   return {

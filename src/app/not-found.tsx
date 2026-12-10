@@ -4,6 +4,8 @@ import { getServerLang } from "@/lib/i18n-server";
 import { getDict } from "@/lib/i18n";
 import { PublicShell } from "@/components/PublicShell";
 
+export const dynamic = "force-dynamic";
+
 export default async function NotFound() {
   const lang = await getServerLang();
   const t = getDict(lang);
