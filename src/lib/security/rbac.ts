@@ -26,6 +26,7 @@ export const PERMISSIONS = {
   SETTINGS_MANAGE: "settings.manage",
   USERS_MANAGE: "users.manage",
   AUDIT_READ: "audit.read",
+  ANALYTICS_READ: "analytics.read",
 } as const;
 
 export type PermissionKey = (typeof PERMISSIONS)[keyof typeof PERMISSIONS];

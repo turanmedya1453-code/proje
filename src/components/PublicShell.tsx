@@ -6,6 +6,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { IntroSplash } from "./IntroSplash";
 import { LiveContentSync } from "./LiveContentSync";
+import { VisitorTracker } from "./VisitorTracker";
 
 export async function PublicShell({ children }: { children: React.ReactNode }) {
   const [{ settings, navCategories }, lang] = await Promise.all([
@@ -43,6 +44,7 @@ export async function PublicShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col">
       <LiveContentSync />
+      <VisitorTracker />
       <IntroSplash />
       <SiteHeader
         siteName={settings.siteName}

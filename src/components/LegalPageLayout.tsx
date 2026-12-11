@@ -2,6 +2,7 @@ import React from "react";
 import { PublicShell } from "@/components/PublicShell";
 import { getServerLang } from "@/lib/i18n-server";
 import { LEGAL_PAGES, type LegalSlug } from "@/lib/i18n-content";
+import { AnalyticsOptOutControl } from "./AnalyticsOptOutControl";
 
 export async function LegalPageLayout({
   slug,
@@ -62,6 +63,7 @@ export async function LegalPageLayout({
             children
           )}
         </div>
+        {(slug === "privacy" || slug === "cookie-policy") && <AnalyticsOptOutControl />}
       </div>
     </PublicShell>
   );

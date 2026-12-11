@@ -22,6 +22,7 @@ export interface AdminDictionary {
       users: string;
       security: string;
       audit: string;
+      analytics: string;
     };
   };
   login: {
@@ -378,6 +379,76 @@ export interface AdminDictionary {
     colDetails: string;
     systemAnon: string;
   };
+  analytics: {
+    title: string;
+    subtitle: string;
+    unauthorized: string;
+    liveSectionTitle: string;
+    liveActiveBadge: string;
+    livePausedBadge: string;
+    toggleLivePause: string;
+    refreshNow: string;
+    noLiveVisitors: string;
+    preset24h: string;
+    preset7d: string;
+    preset30d: string;
+    fromDate: string;
+    toDate: string;
+    searchPlaceholder: string;
+    allDevices: string;
+    desktop: string;
+    mobile: string;
+    tablet: string;
+    unknown: string;
+    allCountries: string;
+    unknownCountry: string;
+    allVisitorTypes: string;
+    newVisitorsOnly: string;
+    returningOnly: string;
+    liveOnlyFilter: string;
+    maskIpLabel: string;
+    kpiActiveNow: string;
+    kpiTotalVisits: string;
+    kpiUniqueVisitors: string;
+    kpiReturning: string;
+    kpiPageviews: string;
+    kpiAvgDuration: string;
+    chartTrafficTitle: string;
+    chartDevicesTitle: string;
+    chartTopPagesTitle: string;
+    chartGeoTitle: string;
+    chartTechTitle: string;
+    visitsLabel: string;
+    pageviewsLabel: string;
+    browsersTitle: string;
+    osTitle: string;
+    citiesTitle: string;
+    countriesTitle: string;
+    tableTitle: string;
+    colDateTime: string;
+    colIp: string;
+    colLocation: string;
+    colPagesViewed: string;
+    colDuration: string;
+    colDeviceTech: string;
+    colVisitsFreq: string;
+    unavailable: string;
+    anonymizedBadge: string;
+    newBadge: string;
+    returningBadge: string;
+    liveDot: string;
+    viewJourney: string;
+    hideJourney: string;
+    kvkkTitle: string;
+    kvkkDesc: string;
+    kvkkAnonymize30: string;
+    kvkkAnonymizeAll: string;
+    kvkkPurge90: string;
+    kvkkConfirmAnonymize: string;
+    kvkkConfirmPurge: string;
+    kvkkDone: string;
+    noData: string;
+  };
 }
 
 export const ADMIN_DICTIONARIES: Record<Lang, AdminDictionary> = {
@@ -403,6 +474,7 @@ export const ADMIN_DICTIONARIES: Record<Lang, AdminDictionary> = {
         users: "Foydalanuvchilar (RBAC)",
         security: "Xavfsizlik va parol",
         audit: "Audit jurnali",
+        analytics: "Tashrifchilar tahlili",
       },
     },
     login: {
@@ -759,6 +831,76 @@ export const ADMIN_DICTIONARIES: Record<Lang, AdminDictionary> = {
       colDetails: "Tafsilot",
       systemAnon: "Tizim / Anonim",
     },
+    analytics: {
+      title: "Tashrifchilar tahlili va kuzatuv tizimi",
+      subtitle: "Real vaqt monitoringi, geografiya, qurilmalar, ko‘rilgan sahifalar va KVKK nazorati",
+      unauthorized: "Bu bo‘limga faqat vakolatli Super Admin kirishi mumkin.",
+      liveSectionTitle: "Real vaqtdagi faol tashrifchilar (oxirgi 3 daqiqa)",
+      liveActiveBadge: "JONLI",
+      livePausedBadge: "PAUZA",
+      toggleLivePause: "Jonli yangilanish",
+      refreshNow: "Yangilash",
+      noLiveVisitors: "Hozircha faol tashrifchi yo‘q.",
+      preset24h: "24 soat",
+      preset7d: "7 kun",
+      preset30d: "30 kun",
+      fromDate: "Boshlanish",
+      toDate: "Tugash",
+      searchPlaceholder: "IP, davlat, shahar, sahifa, brauzer qidirish...",
+      allDevices: "Barcha qurilmalar",
+      desktop: "Kompyuter",
+      mobile: "Telefon",
+      tablet: "Planshet",
+      unknown: "Mavjud emas",
+      allCountries: "Barcha davlatlar",
+      unknownCountry: "Joylashuv mavjud emas",
+      allVisitorTypes: "Barcha tashrifchilar",
+      newVisitorsOnly: "Yangi tashrifchilar",
+      returningOnly: "Takror tashriflar",
+      liveOnlyFilter: "Faqat hozir faollar",
+      maskIpLabel: "KVKK IP maskasi",
+      kpiActiveNow: "Hozir saytda",
+      kpiTotalVisits: "Jami tashriflar",
+      kpiUniqueVisitors: "Yagona tashrifchilar",
+      kpiReturning: "Takror tashriflar",
+      kpiPageviews: "Sahifa / maqola ko‘rishlari",
+      kpiAvgDuration: "O‘rtacha bo‘lish vaqti",
+      chartTrafficTitle: "Tashrif va sahifa ko‘rishlari dinamikasi",
+      chartDevicesTitle: "Qurilmalar taqsimoti",
+      chartTopPagesTitle: "Eng ko‘p ko‘rilgan sahifa va maqolalar",
+      chartGeoTitle: "Davlat va shaharlar bo‘yicha taqsimot",
+      chartTechTitle: "Brauzerlar va operatsion tizimlar",
+      visitsLabel: "Tashrif",
+      pageviewsLabel: "Ko‘rish",
+      browsersTitle: "Brauzerlar",
+      osTitle: "Operatsion tizimlar",
+      citiesTitle: "Shaharlar",
+      countriesTitle: "Davlatlar",
+      tableTitle: "Tashrifchilar jurnali",
+      colDateTime: "Sana va vaqt",
+      colIp: "IP manzil",
+      colLocation: "Davlat / Hudud / Shahar",
+      colPagesViewed: "Ko‘rilgan sahifa va maqolalar",
+      colDuration: "Saytdagi vaqt",
+      colDeviceTech: "Qurilma / Brauzer / OT",
+      colVisitsFreq: "Tashriflar",
+      unavailable: "Mavjud emas",
+      anonymizedBadge: "Anonimlashtirilgan",
+      newBadge: "Yangi",
+      returningBadge: "Takror",
+      liveDot: "Jonli",
+      viewJourney: "Yo‘nalishni ochish",
+      hideJourney: "Yopish",
+      kvkkTitle: "KVKK va Maxfiylik boshqaruvi",
+      kvkkDesc: "DNT/opt-out signallari hurmat qilinadi; taxminiy IP yoki joylashuv saqlanmaydi. Eski yozuvlarni istalgan payt anonimlashtirish yoki tozalash mumkin.",
+      kvkkAnonymize30: "30+ kunlik IP larni anonimlashtirish",
+      kvkkAnonymizeAll: "Barcha IP larni anonimlashtirish",
+      kvkkPurge90: "90+ kunlik eski yozuvlarni o‘chirish",
+      kvkkConfirmAnonymize: "Tanlangan davrdagi IP manzillar doimiy o‘chirilib anonimlashtiriladi. Davom etasizmi?",
+      kvkkConfirmPurge: "90 kundan eski tashrif jurnallari butunlay o‘chiriladi. Davom etasizmi?",
+      kvkkDone: "KVKK amaliyoti bajarildi. Qayta ishlangan yozuvlar:",
+      noData: "Tanlangan filtrlar bo‘yicha ma’lumot topilmadi.",
+    },
   },
   tr: {
     shell: {
@@ -782,6 +924,7 @@ export const ADMIN_DICTIONARIES: Record<Lang, AdminDictionary> = {
         users: "Kullanıcılar (RBAC)",
         security: "Güvenlik ve Şifre",
         audit: "Denetim Kayıtları",
+        analytics: "Ziyaretçi Analizi",
       },
     },
     login: {
@@ -1138,6 +1281,76 @@ export const ADMIN_DICTIONARIES: Record<Lang, AdminDictionary> = {
       colDetails: "Detaylar",
       systemAnon: "Sistem / Anonim",
     },
+    analytics: {
+      title: "Ziyaretçi Analiz ve Takip Sistemi",
+      subtitle: "Gerçek zamanlı ziyaretçi akışı, konum, cihaz/tarayıcı, okunan sayfalar ve KVKK kontrolü",
+      unauthorized: "Bu bölüme yalnızca yetkili ana yönetici (Super Admin) erişebilir.",
+      liveSectionTitle: "Gerçek Zamanlı Aktif Ziyaretçiler (Son 3 Dakika)",
+      liveActiveBadge: "CANLI",
+      livePausedBadge: "DURAKLATILDI",
+      toggleLivePause: "Canlı Takip",
+      refreshNow: "Yenile",
+      noLiveVisitors: "Şu anda aktif ziyaretçi bulunmuyor.",
+      preset24h: "Son 24 Saat",
+      preset7d: "Son 7 Gün",
+      preset30d: "Son 30 Gün",
+      fromDate: "Başlangıç",
+      toDate: "Bitiş",
+      searchPlaceholder: "IP, ülke, şehir, sayfa, makale, tarayıcı ara...",
+      allDevices: "Tüm Cihazlar",
+      desktop: "Bilgisayar",
+      mobile: "Telefon",
+      tablet: "Tablet",
+      unknown: "Mevcut değil",
+      allCountries: "Tüm Ülkeler",
+      unknownCountry: "Konum Mevcut Değil",
+      allVisitorTypes: "Tüm Ziyaretçiler",
+      newVisitorsOnly: "Yeni Ziyaretçiler",
+      returningOnly: "Tekrar Ziyaretler",
+      liveOnlyFilter: "Yalnızca Şu An Aktifler",
+      maskIpLabel: "KVKK IP Maskesi",
+      kpiActiveNow: "Şu An Aktif",
+      kpiTotalVisits: "Toplam Ziyaret",
+      kpiUniqueVisitors: "Tekil Ziyaretçi",
+      kpiReturning: "Tekrar Ziyaret",
+      kpiPageviews: "Sayfa / Makale Görüntüleme",
+      kpiAvgDuration: "Ort. Sitede Kalma",
+      chartTrafficTitle: "Ziyaret ve Sayfa Görüntüleme Grafiği",
+      chartDevicesTitle: "Cihaz Türü Dağılımı",
+      chartTopPagesTitle: "En Çok Görüntülenen Sayfalar ve Makaleler",
+      chartGeoTitle: "Ülke ve Şehir Dağılımı",
+      chartTechTitle: "Tarayıcı ve İşletim Sistemi Dağılımı",
+      visitsLabel: "Ziyaret",
+      pageviewsLabel: "Görüntüleme",
+      browsersTitle: "Tarayıcılar",
+      osTitle: "İşletim Sistemleri",
+      citiesTitle: "Şehirler",
+      countriesTitle: "Ülkeler",
+      tableTitle: "Ziyaretçi Kayıtları",
+      colDateTime: "Tarih ve Saat",
+      colIp: "IP Adresi",
+      colLocation: "Ülke / Bölge / Şehir",
+      colPagesViewed: "Görüntülenen Sayfa ve Makaleler",
+      colDuration: "Geçirdiği Süre",
+      colDeviceTech: "Cihaz / Tarayıcı / İS",
+      colVisitsFreq: "Ziyaret Sayısı",
+      unavailable: "Mevcut değil",
+      anonymizedBadge: "Anonimleştirildi",
+      newBadge: "Yeni",
+      returningBadge: "Tekrar",
+      liveDot: "Canlı",
+      viewJourney: "Sayfaları Gör",
+      hideJourney: "Gizle",
+      kvkkTitle: "KVKK ve Gizlilik Uyumluluğu",
+      kvkkDesc: "DNT ve opt-out tercihleri korunur; eksik IP veya konum bilgileri asla tahmin edilmez. Eski kayıtları KVKK gereği anonimleştirebilir veya silebilirsiniz.",
+      kvkkAnonymize30: "30+ Günlük IP'leri Anonimleştir",
+      kvkkAnonymizeAll: "Tüm IP'leri Anonimleştir",
+      kvkkPurge90: "90+ Günlük Kayıtları Sil",
+      kvkkConfirmAnonymize: "Seçili dönemdeki IP adresleri kalıcı olarak anonimleştirilecektir. Onaylıyor musunuz?",
+      kvkkConfirmPurge: "90 günden eski ziyaretçi kayıtları kalıcı olarak silinecektir. Onaylıyor musunuz?",
+      kvkkDone: "KVKK işlemi tamamlandı. Etkilenen kayıt:",
+      noData: "Seçilen filtrelere uygun ziyaretçi kaydı bulunamadı.",
+    },
   },
   ru: {
     shell: {
@@ -1161,6 +1374,7 @@ export const ADMIN_DICTIONARIES: Record<Lang, AdminDictionary> = {
         users: "Пользователи (RBAC)",
         security: "Безопасность и пароль",
         audit: "Журнал аудита",
+        analytics: "Аналитика посетителей",
       },
     },
     login: {
@@ -1517,6 +1731,76 @@ export const ADMIN_DICTIONARIES: Record<Lang, AdminDictionary> = {
       colDetails: "Подробности",
       systemAnon: "Система / Аноним",
     },
+    analytics: {
+      title: "Система аналитики и отслеживания посетителей",
+      subtitle: "Мониторинг в реальном времени, геолокация, устройства, статьи и соответствие KVKK",
+      unauthorized: "Доступ к этому разделу разрешён только главному администратору (Super Admin).",
+      liveSectionTitle: "Активные посетители в реальном времени (последние 3 минуты)",
+      liveActiveBadge: "ОНЛАЙН",
+      livePausedBadge: "ПАУЗА",
+      toggleLivePause: "Живой поток",
+      refreshNow: "Обновить",
+      noLiveVisitors: "Сейчас нет активных посетителей.",
+      preset24h: "24 часа",
+      preset7d: "7 дней",
+      preset30d: "30 дней",
+      fromDate: "С даты",
+      toDate: "По дату",
+      searchPlaceholder: "Поиск IP, страна, город, страница, браузер...",
+      allDevices: "Все устройства",
+      desktop: "Компьютер",
+      mobile: "Телефон",
+      tablet: "Планшет",
+      unknown: "Недоступно",
+      allCountries: "Все страны",
+      unknownCountry: "Локация недоступна",
+      allVisitorTypes: "Все посетители",
+      newVisitorsOnly: "Новые посетители",
+      returningOnly: "Повторные визиты",
+      liveOnlyFilter: "Только активные сейчас",
+      maskIpLabel: "Маска IP (KVKK)",
+      kpiActiveNow: "Сейчас на сайте",
+      kpiTotalVisits: "Всего визитов",
+      kpiUniqueVisitors: "Уникальные посетители",
+      kpiReturning: "Повторные визиты",
+      kpiPageviews: "Просмотры страниц/статей",
+      kpiAvgDuration: "Ср. время на сайте",
+      chartTrafficTitle: "График визитов и просмотров страниц",
+      chartDevicesTitle: "Распределение по устройствам",
+      chartTopPagesTitle: "Популярные страницы и статьи",
+      chartGeoTitle: "Страны и города",
+      chartTechTitle: "Браузеры и операционные системы",
+      visitsLabel: "Визиты",
+      pageviewsLabel: "Просмотры",
+      browsersTitle: "Браузеры",
+      osTitle: "Операционные системы",
+      citiesTitle: "Города",
+      countriesTitle: "Страны",
+      tableTitle: "Журнал посетителей",
+      colDateTime: "Дата и время",
+      colIp: "IP-адрес",
+      colLocation: "Страна / Регион / Город",
+      colPagesViewed: "Просмотренные страницы и статьи",
+      colDuration: "Время на сайте",
+      colDeviceTech: "Устройство / Браузер / ОС",
+      colVisitsFreq: "Визиты",
+      unavailable: "Недоступно",
+      anonymizedBadge: "Анонимизирован",
+      newBadge: "Новый",
+      returningBadge: "Повторный",
+      liveDot: "Онлайн",
+      viewJourney: "Маршрут",
+      hideJourney: "Скрыть",
+      kvkkTitle: "Управление приватностью и KVKK",
+      kvkkDesc: "Учитываются DNT и отказ от отслеживания; отсутствующие IP и локация никогда не угадываются.",
+      kvkkAnonymize30: "Анонимизировать IP старше 30 дней",
+      kvkkAnonymizeAll: "Анонимизировать все IP",
+      kvkkPurge90: "Удалить записи старше 90 дней",
+      kvkkConfirmAnonymize: "IP-адреса за выбранный период будут необратимо обезличены. Продолжить?",
+      kvkkConfirmPurge: "Записи старше 90 дней будут удалены. Продолжить?",
+      kvkkDone: "Операция KVKK выполнена. Затронуто записей:",
+      noData: "По выбранным фильтрам данные не найдены.",
+    },
   },
   en: {
     shell: {
@@ -1540,6 +1824,7 @@ export const ADMIN_DICTIONARIES: Record<Lang, AdminDictionary> = {
         users: "Users (RBAC)",
         security: "Security & Password",
         audit: "Audit Logs",
+        analytics: "Visitor Analytics",
       },
     },
     login: {
@@ -1895,6 +2180,76 @@ export const ADMIN_DICTIONARIES: Record<Lang, AdminDictionary> = {
       colIp: "IP Address",
       colDetails: "Details",
       systemAnon: "System / Anonymous",
+    },
+    analytics: {
+      title: "Visitor Analytics & Tracking System",
+      subtitle: "Real-time live visitors, geolocation, device breakdown, pages viewed, and KVKK compliance",
+      unauthorized: "Only the authorized Super Admin account can access this section.",
+      liveSectionTitle: "Real-Time Active Visitors (Last 3 Minutes)",
+      liveActiveBadge: "LIVE",
+      livePausedBadge: "PAUSED",
+      toggleLivePause: "Live Stream",
+      refreshNow: "Refresh",
+      noLiveVisitors: "No active visitors at this moment.",
+      preset24h: "Last 24h",
+      preset7d: "Last 7 Days",
+      preset30d: "Last 30 Days",
+      fromDate: "From",
+      toDate: "To",
+      searchPlaceholder: "Search IP, country, city, page, article, browser...",
+      allDevices: "All Devices",
+      desktop: "Desktop",
+      mobile: "Mobile",
+      tablet: "Tablet",
+      unknown: "Unavailable",
+      allCountries: "All Countries",
+      unknownCountry: "Location Unavailable",
+      allVisitorTypes: "All Visitors",
+      newVisitorsOnly: "New Visitors",
+      returningOnly: "Returning Visitors",
+      liveOnlyFilter: "Active Now Only",
+      maskIpLabel: "KVKK IP Mask",
+      kpiActiveNow: "Active Now",
+      kpiTotalVisits: "Total Visits",
+      kpiUniqueVisitors: "Unique Visitors",
+      kpiReturning: "Returning Visits",
+      kpiPageviews: "Page / Article Views",
+      kpiAvgDuration: "Avg. Time on Site",
+      chartTrafficTitle: "Visits & Pageviews Timeline",
+      chartDevicesTitle: "Device Breakdown",
+      chartTopPagesTitle: "Top Pages & Articles",
+      chartGeoTitle: "Countries & Cities",
+      chartTechTitle: "Browsers & Operating Systems",
+      visitsLabel: "Visits",
+      pageviewsLabel: "Views",
+      browsersTitle: "Browsers",
+      osTitle: "Operating Systems",
+      citiesTitle: "Cities",
+      countriesTitle: "Countries",
+      tableTitle: "Visitor Logs",
+      colDateTime: "Date & Time",
+      colIp: "IP Address",
+      colLocation: "Country / Region / City",
+      colPagesViewed: "Viewed Pages & Articles",
+      colDuration: "Time Spent",
+      colDeviceTech: "Device / Browser / OS",
+      colVisitsFreq: "Visits",
+      unavailable: "Unavailable",
+      anonymizedBadge: "Anonymized",
+      newBadge: "New",
+      returningBadge: "Returning",
+      liveDot: "Live",
+      viewJourney: "View Pages",
+      hideJourney: "Hide",
+      kvkkTitle: "KVKK & Privacy Controls",
+      kvkkDesc: "Respects DNT/opt-out signals; missing IPs or locations are never guessed. Anonymize or purge historical records anytime.",
+      kvkkAnonymize30: "Anonymize IPs 30d+",
+      kvkkAnonymizeAll: "Anonymize All IPs",
+      kvkkPurge90: "Purge Records 90d+",
+      kvkkConfirmAnonymize: "IP addresses in the selected range will be permanently anonymized. Continue?",
+      kvkkConfirmPurge: "Visitor logs older than 90 days will be permanently deleted. Continue?",
+      kvkkDone: "KVKK action completed. Affected records:",
+      noData: "No visitor records match the selected filters.",
     },
   },
 };

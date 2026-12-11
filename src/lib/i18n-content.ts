@@ -349,7 +349,8 @@ export const LEGAL_PAGES: Record<LegalSlug, Record<Lang, LegalPageDict>> = {
           heading: "1. Yig‘iladigan ma’lumotlar",
           items: [
             "Newsletter obunasi va aloqa shakli orqali ixtiyoriy kiritilgan ism va email manzili;",
-            "Spam va suiste’molchilikdan himoya qilish maqsadida izoh yuborishda IP manzilning bir tomonlama kriptografik xeshi (ochiq IP saqlanmaydi);",
+            "Spam va suiste’molchilikdan himoya qilish maqsadida izoh yuborishda IP manzilning bir tomonlama kriptografik xeshi;",
+            "Trafik tahlili va xavfsizlik doirasida (KVKK qoidalariga muvofiq): IP manzil, umumiy joylashuv (davlat, hudud, shahar), qurilma turi, brauzer, operatsion tizim, tashrif vaqti, ko‘rilgan sahifalar va sahifada bo‘lish davomiyligi (DNT/opt-out yoqilgan foydalanuvchilar kuzatilmaydi);",
             "Reklama xizmatlari (masalan, Google AdSense) yoqilganda reklama sifatini ta’minlash va mos e’lonlarni ko‘rsatish uchun zarur texnik cookie ma’lumotlari;",
             "Tizim xavfsizligi va diagnostika uchun texnik jurnal yozuvlari.",
           ],
@@ -381,7 +382,8 @@ export const LEGAL_PAGES: Record<LegalSlug, Record<Lang, LegalPageDict>> = {
           heading: "1. Toplanan Veriler",
           items: [
             "Bülten aboneliği ve iletişim formu aracılığıyla gönüllü olarak girilen ad ve e-posta adresi;",
-            "Spam ve kötüye kullanıma karşı koruma amacıyla yorum gönderiminde IP adresinin tek yönlü kriptografik özeti (açık IP saklanmaz);",
+            "Spam ve kötüye kullanıma karşı koruma amacıyla yorum gönderiminde IP adresinin tek yönlü kriptografik özeti;",
+            "KVKK kapsamında trafik analizi ve güvenlik amacıyla: IP adresi, genel konum bilgisi (ülke, bölge, şehir), cihaz türü, tarayıcı, işletim sistemi, ziyaret tarihi/saati, görüntülenen sayfalar ve sitede geçirilen süre (DNT veya opt-out tercihinde bulunan kullanıcılar izlenmez);",
             "Reklam hizmetleri (örneğin Google AdSense) etkinleştirildiğinde reklam sunumu ve ölçümü için kullanılan teknik çerez verileri;",
             "Sistem güvenliği ve tanılama için teknik denetim kayıtları.",
           ],
@@ -413,7 +415,8 @@ export const LEGAL_PAGES: Record<LegalSlug, Record<Lang, LegalPageDict>> = {
           heading: "1. Собираемые данные",
           items: [
             "Имя и email, добровольно указанные в форме подписки или обратной связи;",
-            "Односторонний криптографический хэш IP-адреса при отправке комментария для защиты от спама (открытый IP не сохраняется);",
+            "Односторонний криптографический хэш IP-адреса при отправке комментария для защиты от спама;",
+            "В рамках аналитики и безопасности (KVKK): IP-адрес, общие данные геолокации (страна, регион, город), тип устройства, браузер, ОС, дата/время, просмотренные страницы и длительность визита (сигналы DNT и отказ полностью соблюдаются);",
             "Технические файлы cookie рекламных сервисов (например, Google AdSense) при включённом показе рекламы;",
             "Технические журналы безопасности и диагностики.",
           ],
@@ -445,7 +448,8 @@ export const LEGAL_PAGES: Record<LegalSlug, Record<Lang, LegalPageDict>> = {
           heading: "1. Information We Collect",
           items: [
             "Name and email address voluntarily submitted via newsletter subscription or contact forms;",
-            "A one-way cryptographic hash of the IP address when submitting comments for anti-spam protection (raw IPs are not stored);",
+            "A one-way cryptographic hash of the IP address when submitting comments for anti-spam protection;",
+            "For KVKK-compliant traffic analytics and security: IP address, general location (country, region, city), device type, browser, OS, timestamp, pages viewed, and visit duration (DNT and opt-out signals are strictly respected);",
             "Technical cookie data used by advertising partners (such as Google AdSense) when ad serving is enabled;",
             "Technical audit logs for platform security and diagnostics.",
           ],

@@ -21,6 +21,7 @@ const PERMISSION_DEFS = [
   { key: "settings.manage", description: "Sayt sozlamalarini boshqarish", module: "settings" },
   { key: "users.manage", description: "Foydalanuvchilar va rollarni boshqarish", module: "users" },
   { key: "audit.read", description: "Xavfsizlik audit jurnallarini ko‘rish", module: "audit" },
+  { key: "analytics.read", description: "Ziyaretçi analizi ve takip verilerini görüntüleme", module: "analytics" },
 ];
 
 const ROLE_MATRIX: Record<string, { displayName: string; description: string; permissions: string[] }> = {
@@ -32,7 +33,7 @@ const ROLE_MATRIX: Record<string, { displayName: string; description: string; pe
   ADMIN: {
     displayName: "Administrator",
     description: "Tahririyat, kontent, media, izohlar, obunachilar va sayt sozlamalarini boshqaruvchi administrator.",
-    permissions: PERMISSION_DEFS.filter((p) => p.key !== "users.manage").map((p) => p.key),
+    permissions: PERMISSION_DEFS.filter((p) => p.key !== "users.manage" && p.key !== "analytics.read").map((p) => p.key),
   },
   EDITOR: {
     displayName: "Muharrir",

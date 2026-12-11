@@ -22,6 +22,7 @@ import {
   Menu,
   X,
   Globe,
+  Activity,
 } from "lucide-react";
 import { adminFetch, fetchSession, type AdminUserSession } from "@/lib/admin-client";
 import { useTheme } from "@/components/ThemeProvider";
@@ -51,8 +52,15 @@ export function AdminShell({
   const [session, setSession] = useState<AdminUserSession | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const navItems = [
+  const navItems: {
+    sub: string;
+    label: string;
+    icon: React.ReactNode;
+    permission?: string;
+    superAdminOnly?: boolean;
+  }[] = [
     { sub: "", label: t.nav.dashboard, icon: <LayoutDashboard className="w-4 h-4" />, permission: "articles.read" },
+    { sub: "/analytics", label: t.nav.analytics, icon: <Activity className="w-4 h-4" />, permission: "analytics.read", superAdminOnly: true },
     { sub: "/articles", label: t.nav.articles, icon: <FileText className="w-4 h-4" />, permission: "articles.read" },
     { sub: "/media", label: t.nav.media, icon: <ImageIcon className="w-4 h-4" />, permission: "media.read" },
     { sub: "/categories", label: t.nav.categories, icon: <FolderTree className="w-4 h-4" />, permission: "categories.manage" },
@@ -97,7 +105,10 @@ export function AdminShell({
   }
 
   const perms = new Set(session.permissions || []);
-  const visibleNav = navItems.filter((item) => !item.permission || perms.has(item.permission));
+  const isSuperAdmin = session.user?.roleName === "SUPER_ADMIN";
+  const visibleNav = navItems.filter(
+    (item) => (!item.permission || perms.has(item.permission)) && (!item.superAdminOnly || isSuperAdmin)
+  );
 
   return (
     <div className="min-h-screen flex bg-[var(--bg-page)] text-[var(--text-primary)]">

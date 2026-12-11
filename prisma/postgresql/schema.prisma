@@ -423,3 +423,75 @@ model ContactMessage {
   @@index([isRead, createdAt])
   @@map("contact_messages")
 }
+
+model VisitorProfile {
+  id                   String         @id @default(cuid())
+  visitorKey           String         @unique
+  firstSeenAt          DateTime       @default(now())
+  lastSeenAt           DateTime       @default(now())
+  visitCount           Int            @default(1)
+  totalDurationSeconds Int            @default(0)
+  lastIp               String?
+  lastCountry          String?
+  lastCountryCode      String?
+  lastRegion           String?
+  lastCity             String?
+  lastDeviceType       String         @default("unknown")
+  lastBrowser          String         @default("Unknown")
+  lastOs               String         @default("Unknown")
+  visits               VisitorVisit[]
+
+  @@index([lastSeenAt])
+  @@map("visitor_profiles")
+}
+
+model VisitorVisit {
+  id              String            @id @default(cuid())
+  profileId       String
+  profile         VisitorProfile    @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  sessionKey      String            @unique
+  isReturning     Boolean           @default(false)
+  ipAddress       String?
+  ipAnonymized    Boolean           @default(false)
+  country         String?
+  countryCode     String?
+  region          String?
+  city            String?
+  deviceType      String            @default("unknown")
+  browser         String            @default("Unknown")
+  os              String            @default("Unknown")
+  referrer        String?
+  entryPath       String
+  currentPath     String
+  currentTitle    String?
+  durationSeconds Int               @default(0)
+  pageviewCount   Int               @default(1)
+  startedAt       DateTime          @default(now())
+  lastActiveAt    DateTime          @default(now())
+  pageviews       VisitorPageView[]
+
+  @@index([startedAt])
+  @@index([lastActiveAt])
+  @@index([profileId])
+  @@index([deviceType, startedAt])
+  @@index([countryCode, startedAt])
+  @@map("visitor_visits")
+}
+
+model VisitorPageView {
+  id              String       @id @default(cuid())
+  visitId         String
+  visit           VisitorVisit @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  path            String
+  pageTitle       String?
+  articleSlug     String?
+  durationSeconds Int          @default(0)
+  viewedAt        DateTime     @default(now())
+  lastPingAt      DateTime     @default(now())
+
+  @@index([viewedAt])
+  @@index([visitId])
+  @@index([path, viewedAt])
+  @@index([articleSlug])
+  @@map("visitor_pageviews")
+}

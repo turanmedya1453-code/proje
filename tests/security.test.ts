@@ -26,6 +26,15 @@ import {
 import { buildSecurityHeaders } from "../src/lib/security/headers";
 import { normalizeLang } from "../src/lib/i18n";
 import { articleInputSchema, formatZodIssue } from "../src/lib/validation/schemas";
+import {
+  extractArticleSlugFromPath,
+  extractRealClientIp,
+  isIgnoredTrackPath,
+  isPublicIp,
+  maskIpAddress,
+  parseUserAgent,
+  resolveGeoLocation,
+} from "../src/lib/analytics/visitor";
 
 describe("TURAN MEDYA Cybersecurity Unit Suite", () => {
   it("neutralizes XSS, script tags, event handlers, javascript:/data: URLs, and SVG payloads", () => {
@@ -177,5 +186,67 @@ describe("TURAN MEDYA Cybersecurity Unit Suite", () => {
     if (!bad.success) {
       expect(formatZodIssue(bad.error)).toContain("title:");
     }
+  });
+
+  it("extracts and masks real IPs accurately without guessing missing IPs or locations", async () => {
+    const emptyHeaders = new Headers();
+    expect(extractRealClientIp(emptyHeaders)).toBeNull();
+    expect(maskIpAddress(null)).toBeNull();
+
+    const mappedHeaders = new Headers({ "x-forwarded-for": "::ffff:185.74.4.43, 10.0.0.1" });
+    expect(extractRealClientIp(mappedHeaders)).toBe("185.74.4.43");
+    expect(maskIpAddress("185.74.4.43")).toBe("185.74.*.*");
+    expect(isPublicIp("185.74.4.43")).toBe(true);
+    expect(isPublicIp("127.0.0.1")).toBe(false);
+    expect(isPublicIp("192.168.1.10")).toBe(false);
+
+    const privateGeo = await resolveGeoLocation(new Headers(), "192.168.1.5");
+    expect(privateGeo).toEqual({ country: null, countryCode: null, region: null, city: null });
+
+    const cdnGeo = await resolveGeoLocation(
+      new Headers({
+        "cf-ipcountry": "UZ",
+        "cf-region": "Toshkent",
+        "cf-ipcity": "Tashkent",
+      }),
+      "185.74.4.43"
+    );
+    expect(cdnGeo.countryCode).toBe("UZ");
+    expect(cdnGeo.region).toBe("Toshkent");
+    expect(cdnGeo.city).toBe("Tashkent");
+  });
+
+  it("parses device types, browsers, OS, bots, and article paths safely", () => {
+    const iphone = parseUserAgent(
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1"
+    );
+    expect(iphone.deviceType).toBe("mobile");
+    expect(iphone.os).toBe("iOS");
+    expect(iphone.browser).toBe("Safari");
+    expect(iphone.isBot).toBe(false);
+
+    const tablet = parseUserAgent(
+      "Mozilla/5.0 (Linux; Android 13; SM-X700) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+    );
+    expect(tablet.deviceType).toBe("tablet");
+    expect(tablet.os).toBe("Android");
+    expect(tablet.browser).toBe("Chrome");
+
+    const desktop = parseUserAgent(
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/125.0.0.0 Safari/537.36 Edg/125.0.0.0"
+    );
+    expect(desktop.deviceType).toBe("desktop");
+    expect(desktop.os).toBe("Windows");
+    expect(desktop.browser).toBe("Microsoft Edge");
+
+    const emptyUa = parseUserAgent("");
+    expect(emptyUa.deviceType).toBe("unknown");
+
+    expect(parseUserAgent("Googlebot/2.1 (+http://www.google.com/bot.html)").isBot).toBe(true);
+    expect(extractArticleSlugFromPath("/maqola/turk-dunyasi-ankara")).toBe("turk-dunyasi-ankara");
+    expect(extractArticleSlugFromPath("/kategoriya/siyosat")).toBeNull();
+    expect(isIgnoredTrackPath("/tm-sec-8a3030ed/analytics")).toBe(true);
+    expect(isIgnoredTrackPath("/admin/analytics")).toBe(true);
+    expect(isIgnoredTrackPath("/maqola/test")).toBe(false);
   });
 });

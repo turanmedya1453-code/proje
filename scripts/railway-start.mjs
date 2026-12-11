@@ -24,6 +24,7 @@ const PERMISSION_DEFS = [
   { key: "settings.manage", description: "Sayt sozlamalarini boshqarish", module: "settings" },
   { key: "users.manage", description: "Foydalanuvchilar va rollarni boshqarish", module: "users" },
   { key: "audit.read", description: "Xavfsizlik audit jurnallarini ko‘rish", module: "audit" },
+  { key: "analytics.read", description: "Ziyaretçi analizi ve takip verilerini görüntüleme", module: "analytics" },
 ];
 
 const CATEGORIES = [
