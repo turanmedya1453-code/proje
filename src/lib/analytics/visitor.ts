@@ -1,5 +1,8 @@
 import net from "node:net";
 
+export const VISITOR_COOKIE_NAME = "turan_vid";
+export const ANALYTICS_OPTOUT_COOKIE = "turan_analytics_optout";
+
 export type DeviceType = "mobile" | "tablet" | "desktop" | "unknown";
 
 export interface ParsedUserAgent {

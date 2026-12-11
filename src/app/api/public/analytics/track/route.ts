@@ -6,6 +6,8 @@ import { verifyRequestOrigin } from "@/lib/security/csrf";
 import { checkRateLimit, getUserAgent } from "@/lib/security/rate-limit";
 import { sanitizePlainText } from "@/lib/security/sanitize";
 import {
+  ANALYTICS_OPTOUT_COOKIE,
+  VISITOR_COOKIE_NAME,
   extractArticleSlugFromPath,
   extractRealClientIp,
   isIgnoredTrackPath,
@@ -13,9 +15,6 @@ import {
   parseUserAgent,
   resolveGeoLocation,
 } from "@/lib/analytics/visitor";
-
-export const VISITOR_COOKIE_NAME = "turan_vid";
-export const ANALYTICS_OPTOUT_COOKIE = "turan_analytics_optout";
 
 const trackPayloadSchema = z.discriminatedUnion("event", [
   z.object({

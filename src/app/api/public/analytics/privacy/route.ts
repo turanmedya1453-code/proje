@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyRequestOrigin } from "@/lib/security/csrf";
-import { ANALYTICS_OPTOUT_COOKIE, VISITOR_COOKIE_NAME } from "../track/route";
+import { ANALYTICS_OPTOUT_COOKIE, VISITOR_COOKIE_NAME } from "@/lib/analytics/visitor";
 
 export async function GET(request: NextRequest) {
   const dnt = request.headers.get("dnt") === "1" || request.headers.get("sec-gpc") === "1";
