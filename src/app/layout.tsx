@@ -63,16 +63,17 @@ export default async function RootLayout({
     getSiteConfiguration().catch(() => null),
   ]);
 
-  let isAdminScope = false;
+  let isAdFreeScope = false;
   try {
     const headerList = await headers();
-    isAdminScope = headerList.get("x-turan-route-scope") === "admin";
+    const scope = headerList.get("x-turan-route-scope");
+    isAdFreeScope = scope === "admin" || scope === "games";
   } catch {
-    isAdminScope = false;
+    isAdFreeScope = false;
   }
 
   const adsense = siteConfig?.adsense;
-  const shouldLoadAdSense = !isAdminScope && Boolean(adsense?.enabled && adsense.publisherId);
+  const shouldLoadAdSense = !isAdFreeScope && Boolean(adsense?.enabled && adsense.publisherId);
 
   return (
     <html lang={lang} suppressHydrationWarning>

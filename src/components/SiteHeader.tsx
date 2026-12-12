@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Feather, Globe, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { Feather, Gamepad2, Globe, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { useLanguage } from "./LanguageProvider";
 import { LANG_OPTIONS, translateCategoryName } from "@/lib/i18n";
@@ -257,9 +257,71 @@ export function SiteHeader({
                 {t.header.contact}
               </Link>
             </li>
+            <li className="ml-auto flex items-center py-1 pl-2">
+              <Link
+                href="/oyunlar"
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12px] font-bold uppercase tracking-wider border transition-all whitespace-nowrap ${
+                  pathname === "/oyunlar" || pathname.startsWith("/oyunlar/")
+                    ? "bg-[#C5A15B] text-[#090B0E] border-[#F5E6C4] shadow-md shadow-[#C5A15B]/30"
+                    : "bg-gradient-to-r from-[#6B1324] via-[#8A1C32] to-[#6B1324] text-[#F8E7BF] border-[#C5A15B] hover:brightness-115 shadow-sm shadow-[#C5A15B]/20"
+                }`}
+              >
+                <Gamepad2 className="w-3.5 h-3.5 text-[#E7C679]" />
+                <span>{t.header.games}</span>
+              </Link>
+            </li>
           </ul>
         </div>
       </nav>
+
+      {/* Always-Visible Mobile/Tablet Category Strip + Highlighted OYUNLAR Button */}
+      <div className="lg:hidden bg-[#0B1E33] text-[#F5F2EA] border-t border-[#C5A15B]/30 flex items-center">
+        <div className="flex-1 flex items-center overflow-x-auto no-scrollbar px-2 text-xs font-medium">
+          <Link
+            href="/"
+            className={`px-2.5 py-2 whitespace-nowrap border-b-2 ${
+              pathname === "/"
+                ? "border-[#C5A15B] text-[#D8BA7D] font-semibold"
+                : "border-transparent text-[#F5F2EA]/90"
+            }`}
+          >
+            {t.header.home}
+          </Link>
+          {categories.map((cat) => {
+            const target =
+              cat.slug === "mualliflik-maqolalari"
+                ? "/muallif-qalamidan"
+                : `/kategoriya/${cat.slug}`;
+            const active = pathname === target;
+            return (
+              <Link
+                key={cat.id}
+                href={target}
+                className={`px-2.5 py-2 whitespace-nowrap border-b-2 ${
+                  active
+                    ? "border-[#C5A15B] text-[#D8BA7D] font-semibold"
+                    : "border-transparent text-[#F5F2EA]/90"
+                }`}
+              >
+                {translateCategoryName(cat.slug, cat.name, lang)}
+              </Link>
+            );
+          })}
+        </div>
+        <div className="shrink-0 px-2 py-1 border-l border-[#C5A15B]/40 bg-[#091524]">
+          <Link
+            href="/oyunlar"
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border whitespace-nowrap ${
+              pathname === "/oyunlar" || pathname.startsWith("/oyunlar/")
+                ? "bg-[#C5A15B] text-[#090B0E] border-[#F5E6C4]"
+                : "bg-gradient-to-r from-[#6B1324] to-[#8A1C32] text-[#F8E7BF] border-[#C5A15B]"
+            }`}
+          >
+            <Gamepad2 className="w-3.5 h-3.5 text-[#E7C679]" />
+            <span>{t.header.games}</span>
+          </Link>
+        </div>
+      </div>
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
@@ -304,6 +366,16 @@ export function SiteHeader({
             className="block py-2 border-b border-[var(--border-subtle)] font-medium"
           >
             {t.header.contact}
+          </Link>
+          <Link
+            href="/oyunlar"
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center justify-between py-2.5 px-3 bg-gradient-to-r from-[#6B1324] to-[#8A1C32] text-[#F8E7BF] border border-[#C5A15B] font-bold uppercase tracking-wider text-xs"
+          >
+            <span className="inline-flex items-center gap-2">
+              <Gamepad2 className="w-4 h-4 text-[#C5A15B]" />
+              <span>{t.header.games} — 1453 Fetih Yolunda</span>
+            </span>
           </Link>
 
           <div className="pt-2 flex flex-wrap items-center justify-between gap-3">

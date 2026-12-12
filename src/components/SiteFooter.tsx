@@ -48,6 +48,11 @@ export function SiteFooter({
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/oyunlar" className="text-[#D8BA7D] font-semibold hover:underline">
+                {t.header.games} — 1453
+              </Link>
+            </li>
           </ul>
         </div>
 

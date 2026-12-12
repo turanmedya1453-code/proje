@@ -75,7 +75,8 @@ export function middleware(request: NextRequest) {
   }
 
   const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-turan-route-scope", "public");
+  const isGamesRoute = pathname === "/oyunlar" || pathname.startsWith("/oyunlar/");
+  requestHeaders.set("x-turan-route-scope", isGamesRoute ? "games" : "public");
 
   const response = NextResponse.next({
     request: { headers: requestHeaders },

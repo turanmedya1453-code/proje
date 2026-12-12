@@ -33,6 +33,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/tahririyat-tamoyillari",
     "/xatolarni-tuzatish-siyosati",
     "/javobgarlikdan-voz-kechish",
+    "/oyunlar",
+    "/oyunlar/1453-fetih-yolunda",
   ].map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),

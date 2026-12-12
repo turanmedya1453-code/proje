@@ -39,6 +39,10 @@ import {
   isAuthorizedTelegramUser,
   parseTelegramNewsText,
 } from "../src/lib/telegram/parser";
+import {
+  evaluateChapterScore,
+  FETIH_CHAPTER_1,
+} from "../src/lib/games/fetih-1453";
 
 describe("TURAN MEDYA Cybersecurity Unit Suite", () => {
   it("neutralizes XSS, script tags, event handlers, javascript:/data: URLs, and SVG payloads", () => {
@@ -284,5 +288,36 @@ describe("TURAN MEDYA Cybersecurity Unit Suite", () => {
     expect(isAuthorizedTelegramUser(123456789)).toBe(true);
     expect(isAuthorizedTelegramUser(555555)).toBe(false);
     process.env.TELEGRAM_ALLOWED_USER_IDS = prevAllowed;
+  });
+
+  it("validates 1453 – Fetih Yolunda Chapter 1 missions and scoring evaluation", () => {
+    expect(FETIH_CHAPTER_1.missions.length).toBe(5);
+    expect(FETIH_CHAPTER_1.maxScore).toBe(1000);
+    for (const mission of FETIH_CHAPTER_1.missions) {
+      expect(mission.options.length).toBe(3);
+      expect(mission.options.filter((o) => o.isCorrect).length).toBe(1);
+      expect(mission.imagePath.startsWith("/images/games/")).toBe(true);
+    }
+
+    const perfect = FETIH_CHAPTER_1.missions.map((m) => {
+      const right = m.options.find((o) => o.isCorrect)!;
+      return {
+        missionId: m.id,
+        selectedOptionId: right.id,
+        isCorrect: true,
+        pointsEarned: right.points,
+      };
+    });
+    expect(evaluateChapterScore(perfect, FETIH_CHAPTER_1.maxScore).title).toBe(
+      "Fatih’in Başkomutanı"
+    );
+
+    const zero = FETIH_CHAPTER_1.missions.map((m) => ({
+      missionId: m.id,
+      selectedOptionId: "C" as const,
+      isCorrect: false,
+      pointsEarned: 0,
+    }));
+    expect(evaluateChapterScore(zero, FETIH_CHAPTER_1.maxScore).title).toBe("Tarih Yolcusu");
   });
 });

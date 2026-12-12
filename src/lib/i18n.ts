@@ -164,6 +164,7 @@ export interface Dictionary {
     home: string;
     about: string;
     contact: string;
+    games: string;
     breaking: string;
     languageLabel: string;
   };
@@ -354,6 +355,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       home: "Bosh sahifa",
       about: "Biz haqimizda",
       contact: "Aloqa",
+      games: "O‘YINLAR",
       breaking: "Tezkor",
       languageLabel: "Til",
     },
@@ -563,6 +565,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       home: "Ana Sayfa",
       about: "Hakkımızda",
       contact: "İletişim",
+      games: "OYUNLAR",
       breaking: "Son Dakika",
       languageLabel: "Dil",
     },
@@ -772,6 +775,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       home: "Главная",
       about: "О нас",
       contact: "Контакты",
+      games: "ИГРЫ",
       breaking: "Срочно",
       languageLabel: "Язык",
     },
@@ -981,6 +985,7 @@ export const DICTIONARIES: Record<Lang, Dictionary> = {
       home: "Home",
       about: "About Us",
       contact: "Contact",
+      games: "GAMES",
       breaking: "Breaking",
       languageLabel: "Language",
     },
