@@ -35,6 +35,10 @@ import {
   parseUserAgent,
   resolveGeoLocation,
 } from "../src/lib/analytics/visitor";
+import {
+  isAuthorizedTelegramUser,
+  parseTelegramNewsText,
+} from "../src/lib/telegram/parser";
 
 describe("TURAN MEDYA Cybersecurity Unit Suite", () => {
   it("neutralizes XSS, script tags, event handlers, javascript:/data: URLs, and SVG payloads", () => {
@@ -248,5 +252,37 @@ describe("TURAN MEDYA Cybersecurity Unit Suite", () => {
     expect(isIgnoredTrackPath("/tm-sec-8a3030ed/analytics")).toBe(true);
     expect(isIgnoredTrackPath("/admin/analytics")).toBe(true);
     expect(isIgnoredTrackPath("/maqola/test")).toBe(false);
+  });
+
+  it("parses Telegram news messages, hashtags, categories, sources, and commands safely", () => {
+    const parsed = parseTelegramNewsText(
+      [
+        "Taşkent'te Yeni Enerji Zirvesi Başladı #ekonomi #sondakika #taslak #özbekistan",
+        "",
+        "Zirvede bölgesel enerji koridorları ve yenilenebilir yatırımlar ele alındı.",
+        "Katılımcılar ortak çalışma grubu kurulmasında mutabık kaldı.",
+        "Kaynak: https://uza.uz/example-news UzA",
+      ].join("\n")
+    );
+
+    expect(parsed.isCommand).toBe(false);
+    expect(parsed.title).toBe("Taşkent'te Yeni Enerji Zirvesi Başladı");
+    expect(parsed.categorySlug).toBe("iqtisodiyot");
+    expect(parsed.status).toBe("DRAFT");
+    expect(parsed.isBreaking).toBe(true);
+    expect(parsed.tags).toEqual(["özbekistan"]);
+    expect(parsed.sources).toEqual([{ label: "UzA", url: "https://uza.uz/example-news" }]);
+    expect(parsed.contentHtml).toContain("<p>Zirvede bölgesel enerji koridorları");
+    expect(parsed.contentHtml).not.toContain("<script");
+
+    const cmd = parseTelegramNewsText("/yardim");
+    expect(cmd.isCommand).toBe(true);
+    expect(cmd.command).toBe("help");
+
+    const prevAllowed = process.env.TELEGRAM_ALLOWED_USER_IDS;
+    process.env.TELEGRAM_ALLOWED_USER_IDS = "123456789, 987654321";
+    expect(isAuthorizedTelegramUser(123456789)).toBe(true);
+    expect(isAuthorizedTelegramUser(555555)).toBe(false);
+    process.env.TELEGRAM_ALLOWED_USER_IDS = prevAllowed;
   });
 });
