@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Link from "next/link";
 import {
   Award,
-  CheckCircle2,
   ChevronRight,
   Compass,
   Crown,
@@ -16,7 +15,6 @@ import {
   Sparkles,
   Swords,
   Trophy,
-  XCircle,
 } from "lucide-react";
 import {
   evaluateChapterScore,
@@ -25,6 +23,7 @@ import {
   type MissionOutcomeRecord,
 } from "@/lib/games/fetih-1453";
 import { FetihMapSvg } from "./FetihMapSvg";
+import { FetihCannonArena } from "./FetihCannonArena";
 
 type GamePhase = "intro" | "mission" | "summary";
 
@@ -250,39 +249,24 @@ export function Fetih1453Game() {
             })}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-            {/* Left Column: Historical Scene + Live Interactive Map */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="relative overflow-hidden border border-[#C5A15B]/50 bg-[#120D11]">
-                <img
-                  src={currentMission.imagePath}
-                  alt={currentMission.imageAlt}
-                  className="w-full h-52 sm:h-60 object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#090B0E] via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                  <span className="px-2.5 py-0.5 bg-[#090B0E]/90 border border-[#C5A15B]/50 text-[#E7C679] font-semibold">
-                    {currentMission.dateLabel}
-                  </span>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-[#6B1324]/90 text-[#F5EFE2]">
-                    <MapPin className="w-3 h-3 text-[#C5A15B]" />
-                    {currentMission.locationLabel}
-                  </span>
-                </div>
-              </div>
-
-              <FetihMapSvg
-                activeFocus={currentMission.mapFocus}
-                completedMissionIds={completedIds}
-              />
-            </div>
-
-            {/* Right Column: Briefing + Strategic Decision + Animated Feedback */}
-            <div className="lg:col-span-7 space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            {/* Left Column: Mission Briefing & Question */}
+            <div className="lg:col-span-7 space-y-4">
               <div className="bg-[#121015] border border-[#C5A15B]/35 p-5 sm:p-6 space-y-4">
-                <div className="flex items-center gap-2 text-xs uppercase tracking-[0.22em] text-[#C5A15B] font-semibold">
-                  <ScrollText className="w-4 h-4" />
-                  <span>{currentMission.code} — DİVAN BRİFİNGİ</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center gap-2 uppercase tracking-[0.22em] text-[#C5A15B] font-semibold">
+                    <ScrollText className="w-4 h-4" />
+                    <span>{currentMission.code} — DİVAN BRİFİNGİ</span>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                    <span className="px-2 py-0.5 bg-[#090B0E] border border-[#C5A15B]/40 text-[#E7C679]">
+                      {currentMission.dateLabel}
+                    </span>
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#6B1324] text-[#F5EFE2]">
+                      <MapPin className="w-3 h-3 text-[#C5A15B]" />
+                      {currentMission.locationLabel}
+                    </span>
+                  </div>
                 </div>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#F8F1E3]">
                   {currentMission.title}
@@ -294,119 +278,81 @@ export function Fetih1453Game() {
                 </div>
               </div>
 
-              {/* Decision Question */}
-              <div className="space-y-3">
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-[#E7C679] flex items-start gap-2.5">
-                  <Compass className="w-5 h-5 text-[#C5A15B] shrink-0 mt-1" />
+              <div className="p-4 bg-[#181014] border-l-4 border-[#C5A15B]">
+                <h3 className="font-serif text-base sm:text-lg font-bold text-[#E7C679] flex items-start gap-2.5">
+                  <Compass className="w-5 h-5 text-[#C5A15B] shrink-0 mt-0.5" />
                   <span>{currentMission.question}</span>
                 </h3>
-
-                <div className="space-y-3">
-                  {currentMission.options.map((opt) => {
-                    const isPicked = selectedOption?.id === opt.id;
-                    const reveal = Boolean(selectedOption);
-
-                    let btnStyle =
-                      "bg-[#141218] border-[#332C28] hover:border-[#C5A15B] hover:bg-[#1B171B] text-[#F5EFE2]";
-                    if (reveal) {
-                      if (opt.isCorrect) {
-                        btnStyle =
-                          "bg-emerald-950/60 border-emerald-400 text-emerald-50 shadow-lg shadow-emerald-900/30";
-                      } else if (isPicked && !opt.isCorrect) {
-                        btnStyle = "bg-red-950/60 border-red-400 text-red-100";
-                      } else {
-                        btnStyle = "bg-[#111014] border-[#262224] text-[#7D7466] opacity-70";
-                      }
-                    }
-
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        disabled={Boolean(selectedOption)}
-                        onClick={() => handleSelectOption(opt)}
-                        className={`w-full text-left p-4 sm:p-5 border transition-all duration-200 flex items-start gap-4 ${btnStyle}`}
-                      >
-                        <span
-                          className={`w-8 h-8 flex items-center justify-center font-serif font-bold text-sm shrink-0 border ${
-                            reveal && opt.isCorrect
-                              ? "bg-emerald-500 text-[#090B0E] border-emerald-300"
-                              : reveal && isPicked && !opt.isCorrect
-                                ? "bg-red-600 text-white border-red-300"
-                                : "bg-[#22181B] text-[#C5A15B] border-[#C5A15B]/50"
-                          }`}
-                        >
-                          {opt.id}
-                        </span>
-                        <div className="space-y-1 flex-1">
-                          <span className="block font-semibold text-sm sm:text-base">{opt.title}</span>
-                          <span className="block text-xs sm:text-[13px] opacity-80">{opt.subtitle}</span>
-                        </div>
-                        {reveal && opt.isCorrect && (
-                          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-                        )}
-                        {reveal && isPicked && !opt.isCorrect && (
-                          <XCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
               </div>
+            </div>
 
-              {/* Outcome Feedback Banner with Success Animation or Historical Correction */}
-              {selectedOption && (
-                <div
-                  className={`p-5 border-2 space-y-3 turan-game-pop ${
-                    selectedOption.isCorrect
-                      ? "bg-gradient-to-br from-emerald-950/80 via-[#0E1E1A] to-[#111510] border-emerald-400/80 shadow-lg shadow-emerald-900/30"
-                      : "bg-gradient-to-br from-[#2B0C12] via-[#1C0B0F] to-[#120D10] border-red-400/80"
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
-                      {selectedOption.isCorrect ? (
-                        <Sparkles className="w-5 h-5 text-[#E7C679] animate-pulse" />
-                      ) : (
-                        <ShieldAlert className="w-5 h-5 text-red-400" />
-                      )}
-                      <h4 className="font-serif text-lg font-bold text-[#F8F1E3]">
-                        {selectedOption.feedbackTitle}
-                      </h4>
-                    </div>
-                    <span
-                      className={`px-3 py-1 text-xs font-bold uppercase tracking-wider ${
-                        selectedOption.isCorrect
-                          ? "bg-[#C5A15B] text-[#090B0E]"
-                          : "bg-red-900/70 text-red-200 border border-red-400/40"
-                      }`}
-                    >
-                      +{selectedOption.points} Puan
-                    </span>
-                  </div>
-
-                  <p className="text-sm text-[#EAE2D0] leading-relaxed">
-                    {selectedOption.historicalExplanation}
-                  </p>
-
-                  <div className="pt-2 flex justify-end">
-                    <button
-                      type="button"
-                      onClick={handleNextStep}
-                      className="inline-flex items-center gap-2 px-6 py-3 text-xs uppercase tracking-[0.18em] font-bold bg-[#C5A15B] text-[#090B0E] hover:bg-[#E5C67E] transition-colors"
-                    >
-                      <span>
-                        {missionIdx + 1 < missions.length
-                          ? "Sonraki Göreve Geç"
-                          : "Bölüm Değerlendirmesini Gör"}
-                      </span>
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              )}
+            {/* Right Column: Live Interactive 1453 Tactical Map */}
+            <div className="lg:col-span-5">
+              <FetihMapSvg
+                activeFocus={currentMission.mapFocus}
+                completedMissionIds={completedIds}
+              />
             </div>
           </div>
+
+          {/* LIVE ŞAHİ CANNON SIEGE ARENA */}
+          <FetihCannonArena
+            mission={currentMission}
+            selectedOption={selectedOption}
+            onOutcomeResolved={handleSelectOption}
+          />
+
+          {/* Outcome Feedback Banner with Success Animation or Historical Correction */}
+          {selectedOption && (
+            <div
+              className={`p-5 border-2 space-y-3 turan-game-pop ${
+                selectedOption.isCorrect
+                  ? "bg-gradient-to-br from-emerald-950/80 via-[#0E1E1A] to-[#111510] border-emerald-400/80 shadow-lg shadow-emerald-900/30"
+                  : "bg-gradient-to-br from-[#2B0C12] via-[#1C0B0F] to-[#120D10] border-red-400/80"
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  {selectedOption.isCorrect ? (
+                    <Sparkles className="w-5 h-5 text-[#E7C679] animate-pulse" />
+                  ) : (
+                    <ShieldAlert className="w-5 h-5 text-red-400" />
+                  )}
+                  <h4 className="font-serif text-lg font-bold text-[#F8F1E3]">
+                    {selectedOption.feedbackTitle}
+                  </h4>
+                </div>
+                <span
+                  className={`px-3 py-1 text-xs font-bold uppercase tracking-wider ${
+                    selectedOption.isCorrect
+                      ? "bg-[#C5A15B] text-[#090B0E]"
+                      : "bg-red-900/70 text-red-200 border border-red-400/40"
+                  }`}
+                >
+                  +{selectedOption.points} Puan
+                </span>
+              </div>
+
+              <p className="text-sm text-[#EAE2D0] leading-relaxed">
+                {selectedOption.historicalExplanation}
+              </p>
+
+              <div className="pt-2 flex justify-end">
+                <button
+                  type="button"
+                  onClick={handleNextStep}
+                  className="inline-flex items-center gap-2 px-6 py-3 text-xs uppercase tracking-[0.18em] font-bold bg-[#C5A15B] text-[#090B0E] hover:bg-[#E5C67E] transition-colors"
+                >
+                  <span>
+                    {missionIdx + 1 < missions.length
+                      ? "Sonraki Göreve Geç"
+                      : "Bölüm Değerlendirmesini Gör"}
+                  </span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 

@@ -283,3 +283,85 @@ html.turan-intro-pending body::before {
 .turan-game-pop {
   animation: turanGamePop 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+@keyframes turanYaHakFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.65);
+    filter: blur(2px);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -12px) scale(1.18);
+    filter: blur(0);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -38px) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -56px) scale(0.95);
+  }
+}
+
+@keyframes turanMuzzleFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+@keyframes turanCannonRecoil {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-14px, 6px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes turanScreenShake {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-4px, 3px);
+  }
+  40% {
+    transform: translate(4px, -3px);
+  }
+  60% {
+    transform: translate(-3px, -2px);
+  }
+  80% {
+    transform: translate(3px, 2px);
+  }
+}
+
+.turan-ya-hak {
+  animation: turanYaHakFloat 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.turan-muzzle-flash {
+  animation: turanMuzzleFlash 480ms ease-out forwards;
+}
+
+.turan-cannon-recoil {
+  animation: turanCannonRecoil 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.turan-screen-shake {
+  animation: turanScreenShake 360ms ease-in-out;
+}
