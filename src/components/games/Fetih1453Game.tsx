@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import {
   Award,
@@ -9,6 +9,8 @@ import {
   Crown,
   Flame,
   MapPin,
+  Pause,
+  Play,
   RotateCcw,
   ScrollText,
   ShieldAlert,
@@ -33,6 +35,9 @@ export function Fetih1453Game() {
   const [selectedOption, setSelectedOption] = useState<FetihOption | null>(null);
   const [outcomes, setOutcomes] = useState<MissionOutcomeRecord[]>([]);
   const [transitionKey, setTransitionKey] = useState(0);
+  const [autoAdvancePaused, setAutoAdvancePaused] = useState(false);
+  const [countdownMs, setCountdownMs] = useState(0);
+  const [totalCountdownMs, setTotalCountdownMs] = useState(2500);
 
   const chapter = FETIH_CHAPTER_1;
   const missions = chapter.missions;
@@ -53,12 +58,18 @@ export function Fetih1453Game() {
     setMissionIdx(0);
     setSelectedOption(null);
     setOutcomes([]);
+    setAutoAdvancePaused(false);
+    setCountdownMs(0);
     setTransitionKey((k) => k + 1);
   };
 
   const handleSelectOption = (opt: FetihOption) => {
     if (selectedOption || !currentMission) return;
+    const delayMs = opt.isCorrect ? 2400 : 4500;
     setSelectedOption(opt);
+    setAutoAdvancePaused(false);
+    setTotalCountdownMs(delayMs);
+    setCountdownMs(delayMs);
     setOutcomes((prev) => [
       ...prev.filter((o) => o.missionId !== currentMission.id),
       {
@@ -70,7 +81,9 @@ export function Fetih1453Game() {
     ]);
   };
 
-  const handleNextStep = () => {
+  const handleNextStep = useCallback(() => {
+    setAutoAdvancePaused(false);
+    setCountdownMs(0);
     if (missionIdx + 1 < missions.length) {
       setMissionIdx((i) => i + 1);
       setSelectedOption(null);
@@ -81,7 +94,29 @@ export function Fetih1453Game() {
       setTransitionKey((k) => k + 1);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  };
+  }, [missionIdx, missions.length]);
+
+  useEffect(() => {
+    if (phase !== "mission" || !selectedOption || autoAdvancePaused) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setCountdownMs((prev) => {
+        if (prev <= 100) {
+          window.clearInterval(timer);
+          return 0;
+        }
+        return prev - 100;
+      });
+    }, 100);
+    return () => window.clearInterval(timer);
+  }, [phase, selectedOption, autoAdvancePaused]);
+
+  useEffect(() => {
+    if (phase === "mission" && selectedOption && !autoAdvancePaused && countdownMs === 0) {
+      handleNextStep();
+    }
+  }, [phase, selectedOption, autoAdvancePaused, countdownMs, handleNextStep]);
 
   const rank = evaluateChapterScore(outcomes, chapter.maxScore);
 
@@ -337,19 +372,57 @@ export function Fetih1453Game() {
                 {selectedOption.historicalExplanation}
               </p>
 
-              <div className="pt-2 flex justify-end">
-                <button
-                  type="button"
-                  onClick={handleNextStep}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-xs uppercase tracking-[0.18em] font-bold bg-[#C5A15B] text-[#090B0E] hover:bg-[#E5C67E] transition-colors"
-                >
+              {/* Auto-Advance Countdown Bar */}
+              <div className="space-y-1.5 pt-1">
+                <div className="h-1.5 bg-[#090B0E]/80 overflow-hidden border border-[#C5A15B]/30">
+                  <div
+                    className="h-full bg-[#C5A15B] transition-all duration-100"
+                    style={{
+                      width: `${
+                        totalCountdownMs > 0
+                          ? Math.max(0, Math.min(100, (countdownMs / totalCountdownMs) * 100))
+                          : 0
+                      }%`,
+                    }}
+                  />
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#D8BA7D]">
                   <span>
-                    {missionIdx + 1 < missions.length
-                      ? "Sonraki Göreve Geç"
-                      : "Bölüm Değerlendirmesini Gör"}
+                    {autoAdvancePaused
+                      ? "Otomatik geçiş duraklatıldı."
+                      : `${Math.max(1, Math.ceil(countdownMs / 1000))} sn içinde ${
+                          missionIdx + 1 < missions.length
+                            ? "sonraki göreve otomatik geçiliyor..."
+                            : "bölüm değerlendirmesine geçiliyor..."
+                        }`}
                   </span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setAutoAdvancePaused((p) => !p)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 border border-[#C5A15B]/40 text-[#E7C679] hover:bg-[#C5A15B]/15"
+                    >
+                      {autoAdvancePaused ? (
+                        <Play className="w-3 h-3" />
+                      ) : (
+                        <Pause className="w-3 h-3" />
+                      )}
+                      <span>{autoAdvancePaused ? "Devam Et" : "Duraklat"}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextStep}
+                      className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs uppercase tracking-[0.14em] font-bold bg-[#C5A15B] text-[#090B0E] hover:bg-[#E5C67E] transition-colors"
+                    >
+                      <span>
+                        {missionIdx + 1 < missions.length
+                          ? "Hemen Geç"
+                          : "Değerlendirmeyi Gör"}
+                      </span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           )}
